@@ -2639,8 +2639,1658 @@
   "kind": "demo",
   "note": "Dati inventati per la Demo. Non sono misure di una persona reale.",
   "schema": "immy.dataset",
-  "schema_version": 1,
+  "schema_version": 2,
   "source": "google-health",
   "timezone": "Europe/Rome",
-  "updated_at": "2026-12-05T21:30:00+01:00"
+  "updated_at": "2026-12-05T21:30:00+01:00",
+  "life": {
+    "schema": "immy.life",
+    "version": 1,
+    "generated_at": "2026-12-05T07:30:00+01:00",
+    "as_of": "2026-12-05",
+    "goals": {
+      "kcal": [
+        2700,
+        2900
+      ],
+      "protein_g": [
+        140,
+        170
+      ],
+      "note": "Obiettivo di esempio.",
+      "supplements": [
+        {
+          "id": "creatina",
+          "name": "Creatina",
+          "dose": "5 g"
+        },
+        {
+          "id": "omega3",
+          "name": "Omega-3",
+          "dose": "1 capsula"
+        }
+      ]
+    },
+    "meals": {
+      "2026-11-15": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              557,
+              677
+            ],
+            "protein_g": [
+              38,
+              46
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": [
+              907,
+              1027
+            ],
+            "protein_g": [
+              46,
+              54
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Shake proteico",
+            "kcal": [
+              239,
+              359
+            ],
+            "protein_g": [
+              13,
+              21
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Salmone, patate al forno, spinaci",
+            "kcal": [
+              972,
+              1092
+            ],
+            "protein_g": [
+              56,
+              64
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2915,
+        "protein_g": 169,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": null
+        }
+      },
+      "2026-11-16": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Uova strapazzate, pane tostato, spremuta",
+            "kcal": [
+              704,
+              824
+            ],
+            "protein_g": [
+              31,
+              39
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Pasta al tonno, insalata",
+            "kcal": [
+              926,
+              1046
+            ],
+            "protein_g": [
+              48,
+              56
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Cracker e formaggio",
+            "kcal": [
+              269,
+              389
+            ],
+            "protein_g": [
+              15,
+              23
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Merluzzo, lenticchie, carote",
+            "kcal": [
+              844,
+              964
+            ],
+            "protein_g": [
+              42,
+              50
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2983,
+        "protein_g": 152,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": null
+        }
+      },
+      "2026-11-17": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              608,
+              728
+            ],
+            "protein_g": [
+              28,
+              36
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Panino integrale con tacchino",
+            "kcal": [
+              912,
+              1032
+            ],
+            "protein_g": [
+              47,
+              55
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              198,
+              318
+            ],
+            "protein_g": [
+              11,
+              19
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Pizza margherita",
+            "kcal": [
+              1003,
+              1123
+            ],
+            "protein_g": [
+              52,
+              60
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2961,
+        "protein_g": 154,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-11-18": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Yogurt greco, avena, mirtilli",
+            "kcal": [
+              615,
+              735
+            ],
+            "protein_g": [
+              37,
+              45
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": null,
+            "protein_g": null
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              170,
+              290
+            ],
+            "protein_g": [
+              19,
+              27
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Salmone, patate al forno, spinaci",
+            "kcal": [
+              892,
+              1012
+            ],
+            "protein_g": [
+              51,
+              59
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 3,
+        "kcal": 1857,
+        "protein_g": 119,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": null
+        }
+      },
+      "2026-11-19": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Yogurt greco, avena, mirtilli",
+            "kcal": [
+              544,
+              664
+            ],
+            "protein_g": [
+              26,
+              34
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Pasta al tonno, insalata",
+            "kcal": null,
+            "protein_g": null
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              170,
+              290
+            ],
+            "protein_g": [
+              21,
+              29
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Pizza margherita",
+            "kcal": [
+              979,
+              1099
+            ],
+            "protein_g": [
+              39,
+              47
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 3,
+        "kcal": 1873,
+        "protein_g": 98,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-11-20": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Yogurt greco, avena, mirtilli",
+            "kcal": [
+              710,
+              830
+            ],
+            "protein_g": [
+              26,
+              34
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": null,
+            "protein_g": null
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              176,
+              296
+            ],
+            "protein_g": [
+              19,
+              27
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Bistecca, verdure grigliate, pane",
+            "kcal": [
+              939,
+              1059
+            ],
+            "protein_g": [
+              55,
+              63
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 3,
+        "kcal": 2005,
+        "protein_g": 112,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": null
+        }
+      },
+      "2026-11-21": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Yogurt greco, avena, mirtilli",
+            "kcal": [
+              666,
+              786
+            ],
+            "protein_g": [
+              29,
+              37
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": null,
+            "protein_g": null
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Cracker e formaggio",
+            "kcal": [
+              249,
+              369
+            ],
+            "protein_g": [
+              23,
+              31
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Merluzzo, lenticchie, carote",
+            "kcal": [
+              862,
+              982
+            ],
+            "protein_g": [
+              55,
+              63
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 3,
+        "kcal": 1957,
+        "protein_g": 119,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-11-22": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              729,
+              849
+            ],
+            "protein_g": [
+              28,
+              36
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": [
+              755,
+              875
+            ],
+            "protein_g": [
+              42,
+              50
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              242,
+              362
+            ],
+            "protein_g": [
+              6,
+              14
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Merluzzo, lenticchie, carote",
+            "kcal": [
+              1036,
+              1156
+            ],
+            "protein_g": [
+              52,
+              60
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 3002,
+        "protein_g": 144,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": null
+        }
+      },
+      "2026-11-23": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              621,
+              741
+            ],
+            "protein_g": [
+              31,
+              39
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": [
+              816,
+              936
+            ],
+            "protein_g": [
+              46,
+              54
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Shake proteico",
+            "kcal": [
+              262,
+              382
+            ],
+            "protein_g": [
+              20,
+              28
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Merluzzo, lenticchie, carote",
+            "kcal": [
+              800,
+              920
+            ],
+            "protein_g": [
+              52,
+              60
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2739,
+        "protein_g": 165,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-11-24": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Yogurt greco, avena, mirtilli",
+            "kcal": [
+              648,
+              768
+            ],
+            "protein_g": [
+              26,
+              34
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Panino integrale con tacchino",
+            "kcal": [
+              936,
+              1056
+            ],
+            "protein_g": [
+              49,
+              57
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Salmone, patate al forno, spinaci",
+            "kcal": [
+              773,
+              893
+            ],
+            "protein_g": [
+              47,
+              55
+            ]
+          }
+        ],
+        "n_meals": 3,
+        "n_estimated": 3,
+        "kcal": 2537,
+        "protein_g": 134,
+        "partial": false,
+        "supplements": {
+          "creatina": null,
+          "omega3": true
+        }
+      },
+      "2026-11-25": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Yogurt greco, avena, mirtilli",
+            "kcal": [
+              615,
+              735
+            ],
+            "protein_g": [
+              29,
+              37
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Pasta al tonno, insalata",
+            "kcal": [
+              782,
+              902
+            ],
+            "protein_g": [
+              44,
+              52
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              223,
+              343
+            ],
+            "protein_g": [
+              7,
+              15
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Bistecca, verdure grigliate, pane",
+            "kcal": [
+              789,
+              909
+            ],
+            "protein_g": [
+              54,
+              62
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2649,
+        "protein_g": 150,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-11-26": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Yogurt greco, avena, mirtilli",
+            "kcal": [
+              664,
+              784
+            ],
+            "protein_g": [
+              33,
+              41
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": [
+              814,
+              934
+            ],
+            "protein_g": [
+              43,
+              51
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Bistecca, verdure grigliate, pane",
+            "kcal": [
+              995,
+              1115
+            ],
+            "protein_g": [
+              55,
+              63
+            ]
+          }
+        ],
+        "n_meals": 3,
+        "n_estimated": 3,
+        "kcal": 2653,
+        "protein_g": 143,
+        "partial": false,
+        "supplements": {
+          "creatina": null,
+          "omega3": true
+        }
+      },
+      "2026-11-27": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              631,
+              751
+            ],
+            "protein_g": [
+              30,
+              38
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": [
+              902,
+              1022
+            ],
+            "protein_g": [
+              40,
+              48
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Cracker e formaggio",
+            "kcal": [
+              288,
+              408
+            ],
+            "protein_g": [
+              22,
+              30
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Salmone, patate al forno, spinaci",
+            "kcal": [
+              879,
+              999
+            ],
+            "protein_g": [
+              46,
+              54
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2940,
+        "protein_g": 154,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": null
+        }
+      },
+      "2026-11-28": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Uova strapazzate, pane tostato, spremuta",
+            "kcal": [
+              701,
+              821
+            ],
+            "protein_g": [
+              35,
+              43
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": [
+              936,
+              1056
+            ],
+            "protein_g": [
+              39,
+              47
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              219,
+              339
+            ],
+            "protein_g": [
+              13,
+              21
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Bistecca, verdure grigliate, pane",
+            "kcal": [
+              779,
+              899
+            ],
+            "protein_g": [
+              46,
+              54
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2875,
+        "protein_g": 149,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": null
+        }
+      },
+      "2026-11-29": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Uova strapazzate, pane tostato, spremuta",
+            "kcal": [
+              638,
+              758
+            ],
+            "protein_g": [
+              26,
+              34
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": [
+              824,
+              944
+            ],
+            "protein_g": [
+              40,
+              48
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Salmone, patate al forno, spinaci",
+            "kcal": [
+              880,
+              1000
+            ],
+            "protein_g": [
+              53,
+              61
+            ]
+          }
+        ],
+        "n_meals": 3,
+        "n_estimated": 3,
+        "kcal": 2522,
+        "protein_g": 131,
+        "partial": false,
+        "supplements": {
+          "creatina": null,
+          "omega3": true
+        }
+      },
+      "2026-11-30": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              597,
+              717
+            ],
+            "protein_g": [
+              30,
+              38
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": [
+              907,
+              1027
+            ],
+            "protein_g": [
+              43,
+              51
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Pizza margherita",
+            "kcal": [
+              1028,
+              1148
+            ],
+            "protein_g": [
+              42,
+              50
+            ]
+          }
+        ],
+        "n_meals": 3,
+        "n_estimated": 3,
+        "kcal": 2712,
+        "protein_g": 127,
+        "partial": false,
+        "supplements": {
+          "creatina": null,
+          "omega3": null
+        }
+      },
+      "2026-12-01": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              668,
+              788
+            ],
+            "protein_g": [
+              38,
+              46
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": [
+              750,
+              870
+            ],
+            "protein_g": [
+              39,
+              47
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Bistecca, verdure grigliate, pane",
+            "kcal": [
+              885,
+              1005
+            ],
+            "protein_g": [
+              46,
+              54
+            ]
+          }
+        ],
+        "n_meals": 3,
+        "n_estimated": 3,
+        "kcal": 2483,
+        "protein_g": 135,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-12-02": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Uova strapazzate, pane tostato, spremuta",
+            "kcal": [
+              672,
+              792
+            ],
+            "protein_g": [
+              29,
+              37
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Riso, pollo, zucchine",
+            "kcal": [
+              772,
+              892
+            ],
+            "protein_g": [
+              38,
+              46
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Shake proteico",
+            "kcal": [
+              180,
+              300
+            ],
+            "protein_g": [
+              15,
+              23
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Pizza margherita",
+            "kcal": [
+              851,
+              971
+            ],
+            "protein_g": [
+              55,
+              63
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2715,
+        "protein_g": 153,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-12-03": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Uova strapazzate, pane tostato, spremuta",
+            "kcal": [
+              675,
+              795
+            ],
+            "protein_g": [
+              27,
+              35
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": [
+              782,
+              902
+            ],
+            "protein_g": [
+              48,
+              56
+            ]
+          },
+          {
+            "slot": "Spuntino",
+            "time": null,
+            "title": "Frutta secca",
+            "kcal": [
+              203,
+              323
+            ],
+            "protein_g": [
+              21,
+              29
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Bistecca, verdure grigliate, pane",
+            "kcal": [
+              967,
+              1087
+            ],
+            "protein_g": [
+              48,
+              56
+            ]
+          }
+        ],
+        "n_meals": 4,
+        "n_estimated": 4,
+        "kcal": 2867,
+        "protein_g": 160,
+        "partial": false,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      },
+      "2026-12-04": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Uova strapazzate, pane tostato, spremuta",
+            "kcal": [
+              663,
+              783
+            ],
+            "protein_g": [
+              38,
+              46
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": [
+              749,
+              869
+            ],
+            "protein_g": [
+              37,
+              45
+            ]
+          },
+          {
+            "slot": "Cena",
+            "time": "20:30",
+            "title": "Merluzzo, lenticchie, carote",
+            "kcal": [
+              779,
+              899
+            ],
+            "protein_g": [
+              43,
+              51
+            ]
+          }
+        ],
+        "n_meals": 3,
+        "n_estimated": 3,
+        "kcal": 2371,
+        "protein_g": 130,
+        "partial": false,
+        "supplements": {
+          "creatina": null,
+          "omega3": true
+        }
+      },
+      "2026-12-05": {
+        "meals": [
+          {
+            "slot": "Colazione",
+            "time": "08:00",
+            "title": "Porridge, banana, burro di arachidi",
+            "kcal": [
+              560,
+              680
+            ],
+            "protein_g": [
+              32,
+              40
+            ]
+          },
+          {
+            "slot": "Pranzo",
+            "time": "13:15",
+            "title": "Bowl di quinoa, ceci, feta",
+            "kcal": [
+              890,
+              1010
+            ],
+            "protein_g": [
+              36,
+              44
+            ]
+          }
+        ],
+        "n_meals": 2,
+        "n_estimated": 2,
+        "kcal": 1570,
+        "protein_g": 76,
+        "partial": true,
+        "supplements": {
+          "creatina": true,
+          "omega3": true
+        }
+      }
+    },
+    "training": {
+      "2026-11-09": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (petto e tricipiti)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Panca piana",
+            "Croci ai cavi",
+            "Pushdown"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-11": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (schiena e bicipiti)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Lat machine",
+            "Rematore",
+            "Curl"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-13": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (gambe)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Squat",
+            "Pressa",
+            "Affondi"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-14": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Basket",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [],
+          "source": "diario"
+        }
+      ],
+      "2026-11-16": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Corsa leggera",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [],
+          "source": "diario"
+        }
+      ],
+      "2026-11-18": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (petto e tricipiti)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Panca piana",
+            "Croci ai cavi",
+            "Pushdown"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-20": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (schiena e bicipiti)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Lat machine",
+            "Rematore",
+            "Curl"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-21": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (schiena e bicipiti)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Lat machine",
+            "Rematore",
+            "Curl"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-23": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (gambe)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Squat",
+            "Pressa",
+            "Affondi"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-25": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Basket",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [],
+          "source": "diario"
+        }
+      ],
+      "2026-11-27": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Corsa leggera",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [],
+          "source": "diario"
+        }
+      ],
+      "2026-11-28": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (petto e tricipiti)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Panca piana",
+            "Croci ai cavi",
+            "Pushdown"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-11-30": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (schiena e bicipiti)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Lat machine",
+            "Rematore",
+            "Curl"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-12-02": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Palestra (gambe)",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [
+            "Squat",
+            "Pressa",
+            "Affondi"
+          ],
+          "source": "diario"
+        }
+      ],
+      "2026-12-04": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Basket",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [],
+          "source": "diario"
+        }
+      ],
+      "2026-12-05": [
+        {
+          "time": "07:30",
+          "end": "08:30",
+          "when": null,
+          "title": "Basket",
+          "work": null,
+          "duration_min": 60,
+          "exercises": [],
+          "source": "diario"
+        }
+      ]
+    },
+    "weighins": [
+      {
+        "date": "2026-10-25",
+        "kg": 88.4,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-10-29",
+        "kg": 88.6,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-02",
+        "kg": 88.9,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-06",
+        "kg": 89.0,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-10",
+        "kg": 89.1,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-14",
+        "kg": 89.1,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-18",
+        "kg": 89.3,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-22",
+        "kg": 89.4,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-26",
+        "kg": 89.4,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-11-30",
+        "kg": 89.3,
+        "kind": "morning",
+        "source": "diario"
+      },
+      {
+        "date": "2026-12-04",
+        "kg": 89.6,
+        "kind": "morning",
+        "source": "diario"
+      }
+    ],
+    "agenda": {
+      "as_of": "2026-12-05",
+      "read_at": "2026-12-05T07:30+01:00",
+      "days": {
+        "2026-12-05": [
+          {
+            "title": "Caffè con Giulia",
+            "calendar": "Personale",
+            "all_day": false,
+            "start": "2026-12-05T10:00:00+01:00",
+            "end": "2026-12-05T10:30:00+01:00",
+            "multi_day": false
+          },
+          {
+            "title": "Yoga",
+            "calendar": "Personale",
+            "all_day": false,
+            "start": "2026-12-05T18:30:00+01:00",
+            "end": "2026-12-05T19:50:00+01:00",
+            "multi_day": false
+          }
+        ],
+        "2026-12-06": [
+          {
+            "title": "Stand-up del team",
+            "calendar": "Lavoro",
+            "all_day": false,
+            "start": "2026-12-06T09:15:00+01:00",
+            "end": "2026-12-06T09:30:00+01:00",
+            "multi_day": false
+          },
+          {
+            "title": "Riunione del lunedì",
+            "calendar": "Lavoro",
+            "all_day": false,
+            "start": "2026-12-06T12:30:00+01:00",
+            "end": "2026-12-06T13:30:00+01:00",
+            "multi_day": false
+          },
+          {
+            "title": "Call con un fornitore",
+            "calendar": "Lavoro",
+            "all_day": false,
+            "start": "2026-12-06T15:00:00+01:00",
+            "end": "2026-12-06T15:45:00+01:00",
+            "multi_day": false
+          }
+        ]
+      }
+    },
+    "todos": {
+      "as_of": "2026-12-05",
+      "items": [
+        {
+          "date": "2026-12-03",
+          "text": "Scrivere a Paolo per la proposta",
+          "done": false,
+          "priority": "media"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Prenotare il controllo della bici",
+          "done": false,
+          "priority": null
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Preparare le slide del trimestre",
+          "done": false,
+          "priority": "alta"
+        }
+      ]
+    },
+    "sources": {
+      "meals": "Diario di esempio",
+      "training": "Diario di esempio",
+      "weighins": "Pesate di esempio",
+      "agenda": "Calendario di esempio",
+      "todos": "Lista di esempio"
+    }
+  }
 }
