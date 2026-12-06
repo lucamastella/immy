@@ -157,6 +157,40 @@ const ART = {
       <path d="M42 70 q18 16 36 0" stroke="#5a3b14" stroke-width="5" fill="none" stroke-linecap="round"/>
       ${shine(44, 38, 10, 5)}`;
   },
+  thermo() {
+    const a = id("t"), b = id("t");
+    return `<defs>${lg(a, [[0, "#ffd7a8"], [1, "#f08c00"]])}${rg(b, [[0, "#ffb199"], [1, "#e03131"]])}</defs>
+      ${shadow(60, 106, 34)}
+      <rect x="46" y="14" width="28" height="70" rx="14" fill="#fff" stroke="#f3d9b8" stroke-width="3"/>
+      <rect x="55" y="34" width="10" height="52" rx="5" fill="url(#${b})"/>
+      <circle cx="60" cy="88" r="19" fill="url(#${b})"/>
+      <path d="M80 30 h12 M80 44 h8 M80 58 h12" stroke="url(#${a})" stroke-width="4" stroke-linecap="round"/>
+      ${shine(53, 82, 5, 8, 0.6, 0)}`;
+  },
+  meet() {
+    const a = id("v"), b = id("v");
+    return `<defs>${lg(a, [[0, "#8fd0ff"], [1, "#2f6ff0"]])}${lg(b, [[0, "#b9d8ff"], [1, "#5b8def"]])}</defs>
+      ${shadow(60, 104, 46)}
+      <rect x="12" y="34" width="66" height="50" rx="14" fill="url(#${a})"/>
+      <path d="M82 52 l26 -14 v44 l-26 -14z" fill="url(#${b})"/>
+      <circle cx="45" cy="52" r="8" fill="#fff" opacity=".95"/><path d="M29 76 q16 -22 32 0z" fill="#fff" opacity=".95"/>
+      ${shine(28, 42, 10, 4, 0.5, -15)}`;
+  },
+  flame() {
+    const a = id("f"), b = id("f");
+    return `<defs>${lg(a, [[0, "#ffd24a"], [1, "#ff5a1f"]])}${lg(b, [[0, "#fff6c9"], [1, "#ffb300"]])}</defs>
+      ${shadow(60, 106, 32)}
+      <path d="M60 10 C74 30 94 44 94 70 a34 34 0 0 1 -68 0 C26 56 36 46 42 38 C44 50 50 54 54 54 C52 38 54 24 60 10Z" fill="url(#${a})"/>
+      <path d="M60 52 C68 62 78 68 78 80 a18 18 0 0 1 -36 0 C42 72 48 66 52 62 C54 68 58 68 58 68 C56 62 58 58 60 52Z" fill="url(#${b})"/>
+      ${shine(44, 62, 5, 10, 0.35, -20)}`;
+  },
+  tick() {
+    const a = id("k");
+    return `<defs>${rg(a, [[0, "#9bf0b8"], [1, "#1f9d55"]])}</defs>
+      ${shadow(60, 106, 36)}<circle cx="60" cy="58" r="40" fill="url(#${a})"/>
+      <path d="M40 60 l14 14 l28 -30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      ${shine(44, 38, 10, 5)}`;
+  },
 };
 
 export function art(name, cls = "art") {
@@ -169,7 +203,7 @@ export function avatar(expr = "normale") {
   const s = id("f"), sh = id("f"), bd = id("f"), sht = id("f");
   const eyesOpen = expr !== "stanco" && expr !== "insufficiente";
   const eye = (cx) => eyesOpen
-    ? `<ellipse cx="${cx}" cy="104" rx="9" ry="11" fill="#fff"/><circle cx="${cx}" cy="106" r="6.2" fill="#5b3a24"/><circle cx="${cx}" cy="106" r="3.2" fill="#1a1008"/><circle cx="${cx - 2.4}" cy="102.6" r="2" fill="#fff"/>`
+    ? `<g class="eye"><ellipse cx="${cx}" cy="104" rx="9" ry="11" fill="#fff"/><circle cx="${cx}" cy="106" r="6.2" fill="#5b3a24"/><circle cx="${cx}" cy="106" r="3.2" fill="#1a1008"/><circle cx="${cx - 2.4}" cy="102.6" r="2" fill="#fff"/></g>`
     : `<path d="M${cx - 9} 106 q9 6 18 0" stroke="#3a2516" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
   const browY = expr === "raggiante" ? 84 : expr === "giu" ? 90 : 88;
   const brow = (cx, flip) => {
@@ -206,6 +240,7 @@ export function avatar(expr = "normale") {
 }
 
 export const ICONS = {
+  grip: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>`,
   home: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.8 11a1 1 0 0 0 1.3 1.5L5 11.7V19a2 2 0 0 0 2 2h3.5v-5.5h3V21H17a2 2 0 0 0 2-2v-7.3l.9.8A1 1 0 0 0 21.2 11z"/></svg>`,
   list: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg>`,
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>`,
@@ -219,6 +254,9 @@ export const ICONS = {
   chev: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>`,
   moon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>`,
   heart: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z"/></svg>`,
+  smile: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c1.8 2 5.2 2 7 0"/><circle cx="9" cy="9.6" r=".8" fill="currentColor"/><circle cx="15" cy="9.6" r=".8" fill="currentColor"/></svg>`,
+  video: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5v2.7l4.2-2.6a.8.8 0 0 1 1.2.7v9.4a.8.8 0 0 1-1.2.7L16 14.8v2.7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 17.5z"/></svg>`,
+  thermo: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3.5a2.5 2.5 0 0 1 5 0V13a4.5 4.5 0 1 1-5 0zm1.2 0V14l-.5.4a3.3 3.3 0 1 0 3.6 0l-.5-.4V3.5a1.3 1.3 0 0 0-2.6 0z" transform="translate(-2.5 0)"/></svg>`,
   flame: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4 1-6.5 1-8.5z"/></svg>`,
   steps: `<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="8" cy="8" rx="3" ry="4.5"/><ellipse cx="16" cy="13" rx="3" ry="4.5"/><circle cx="8" cy="15.5" r="1.8"/><circle cx="16" cy="20.5" r="1.8"/></svg>`,
   bolt: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>`,

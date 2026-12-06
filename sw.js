@@ -1,6 +1,6 @@
 // Network-first. The cache is a fallback for the installed app, and it may hold
 // the encrypted dataset. It must never be the only copy of a plaintext archive.
-const CACHE = "immy-v2";
+const CACHE = "immy-v3";
 
 self.addEventListener("install", (event) => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(

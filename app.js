@@ -1,11 +1,13 @@
-// Immy v2. Italian UI, offline PWA, no network calls except this site's static files.
+// Immy v3. Italian UI, offline PWA, no network calls except this site's static files.
 // Home with the face, card grid, bottom sheets with 7G/30G trends, Lista, search.
 import { METHOD, METRICS, analyze, formatValue, longDate, metricById, valueOf } from "./summary.js";
 import {
-  RECOVERY, addDays, agendaFor, baselineOf, dayMap, dayRange, goalState, goals, hasWorkout, mealsFor, recovery, refDays,
-  supplementStreak, supplementsFor, todosView, trainingFor, weightSeries, workoutCount,
+  CONSIST, MOOD_LEVELS, RECOVERY, REG, addDays, agendaFor, baselineOf, clockText, dayMap, dayRange, goalState, goals, hasWorkout,
+  mealsFor, meetingCorrelation, meetingsDay, moodLevel, recovery, refDays, regularity, sleepTimes, supplementStreak, supplementsFor,
+  todosView, trainingFor, weekStart, weeksView, weightSeries, workoutCount,
 } from "./life.js";
 import { ICONS, art, avatar } from "./art.js";
+import { attachSheetDrag, countUp, drawCharts, popEl, reduced } from "./fx.js";
 import { zipStore } from "./zip.js";
 
 const MODE_KEY = "immy.mode";
@@ -74,25 +76,61 @@ const MODS = {
   integratori: { title: "Integratori", color: "violet", icon: "pill", art: "pills" },
   peso: { title: "Peso", color: "dark", icon: "scale", art: "scale" },
   agenda: { title: "Agenda", color: "blue", icon: "cal", art: "calendar", wide: true },
-  todo: { title: "Cose da fare", color: "indigo", icon: "todo", art: "checklist", wide: true },
-  respiro: { title: "Frequenza respiratoria", color: "teal2", icon: "lungs", art: "lungs", metric: "breathing_rate", chart: "line", when: "morning" },
+  todo: { title: "Cose da fare", short: "Da fare", color: "indigo", icon: "todo", art: "checklist", wide: true },
+  respiro: { title: "Frequenza respiratoria", short: "Respiro", color: "teal2", icon: "lungs", art: "lungs", metric: "breathing_rate", chart: "line", when: "morning" },
   ossigeno: { title: "Ossigeno", color: "blue2", icon: "drop", art: "oximeter", metric: "spo2_pct", chart: "spo2", when: "morning" },
   hrv: { title: "Variabilità cardiaca", color: "pink", icon: "wave", art: "wave", metric: "hrv_ms", chart: "line", when: "morning" },
+  umore: { title: "Umore", color: "amber", icon: "smile", art: "smile" },
+  riunioni: { title: "Carico riunioni", short: "Riunioni", color: "blue2", icon: "video", art: "meet" },
+  temperatura: { title: "Temperatura cutanea", short: "Temperatura", color: "rose", icon: "thermo", art: "thermo", metric: "skin_temp_delta", chart: "line", when: "morning" },
+  regolarita: { title: "Regolarità del sonno", color: "purple", icon: "moon", art: "bed" },
+  costanza: { title: "Costanza allenamenti", color: "orange2", icon: "flame", art: "flame" },
 };
-const HOME = ["recupero", "sonno", "cuore", "passi", "allenamenti", "alimentazione", "integratori", "peso", "agenda", "todo", "respiro", "ossigeno", "hrv"];
+// Home is a calm 8-card grid (Luca, 6/12). Recupero lives in the face and the status pill, not as a card.
+// Regolarità and Costanza stay inside the Sonno and Allenamenti sheets. Everything else is in Lista, or can be added via Modifica.
+const HOME_MAX = 8;
+const HOME_DEFAULT = ["sonno", "cuore", "alimentazione", "allenamenti", "passi", "agenda", "peso", "umore"];
+const HOME_POOL = ["sonno", "cuore", "alimentazione", "allenamenti", "passi", "agenda", "peso", "umore",
+  "integratori", "todo", "riunioni", "temperatura", "respiro", "ossigeno"];
+function readHome() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LOCAL("home")) || "null");
+    if (Array.isArray(raw)) {
+      const seen = new Set(); const out = [];
+      for (const k of raw) {
+        if (HOME_POOL.includes(k) && !seen.has(k)) { seen.add(k); out.push(k); }
+        if (out.length === HOME_MAX) break;
+      }
+      if (out.length) return out;
+    }
+  } catch { /* ignore a broken value */ }
+  return HOME_DEFAULT.slice();
+}
+function writeHome(keys) {
+  const seen = new Set(); const out = [];
+  for (const k of keys) {
+    if (HOME_POOL.includes(k) && !seen.has(k)) { seen.add(k); out.push(k); }
+    if (out.length === HOME_MAX) break;
+  }
+  localStorage.setItem(LOCAL("home"), JSON.stringify(out));
+}
 const MOD_BY_METRIC = Object.fromEntries(Object.entries(MODS).filter(([, m]) => m.metric).map(([k, m]) => [m.metric, k]));
 const MORNING = new Set(["sleep_duration", "sleep_efficiency", "sleep_deep", "sleep_rem", "sleep_light", "sleep_awake", "resting_hr", "hrv_ms", "spo2_pct", "spo2_low_pct", "breathing_rate", "skin_temp_delta", "weight_kg"]);
 const CATS = [
-  { id: "sonno", title: "Sonno", color: "purple", art: "bed", mods: ["recupero"], metrics: ["sleep_duration", "sleep_efficiency", "sleep_deep", "sleep_rem", "sleep_awake"] },
-  { id: "cuore", title: "Cuore", color: "red", art: "heart", metrics: ["resting_hr", "hrv_ms", "hr_avg", "hr_min", "hr_max"] },
-  { id: "movimento", title: "Movimento", color: "orange", art: "sneaker", metrics: ["steps", "distance_m", "floors", "active_zone_minutes", "active_calories", "total_calories", "sedentary_min"] },
-  { id: "allenamenti", title: "Allenamenti", color: "orange2", art: "dumbbell", mods: ["allenamenti"], metrics: ["exercise_min", "exercise_count"] },
+  { id: "recupero", title: "Recupero", color: "teal", art: "leaf", mods: ["recupero"] },
+  { id: "agenda", title: "Agenda", color: "blue", art: "calendar", mods: ["agenda"] },
   { id: "alimentazione", title: "Alimentazione", color: "green", art: "plate", mods: ["alimentazione"] },
   { id: "integratori", title: "Integratori", color: "violet", art: "pills", mods: ["integratori"] },
-  { id: "corpo", title: "Corpo e peso", color: "dark", art: "scale", mods: ["peso"], metrics: ["skin_temp_delta", "body_fat_pct", "vo2max"] },
-  { id: "agenda", title: "Agenda", color: "blue", art: "calendar", mods: ["agenda"] },
   { id: "todo", title: "Cose da fare", color: "indigo", art: "checklist", mods: ["todo"] },
+  { id: "umore", title: "Umore", color: "amber", art: "smile", mods: ["umore"] },
+  { id: "sonno", title: "Sonno", color: "purple", art: "bed", mods: ["regolarita"], metrics: ["sleep_duration", "sleep_efficiency", "sleep_deep", "sleep_rem", "sleep_awake"] },
+  { id: "cuore", title: "Cuore", color: "red", art: "heart", metrics: ["resting_hr", "hrv_ms", "hr_avg", "hr_min", "hr_max"] },
+  { id: "allenamenti", title: "Allenamenti", color: "orange2", art: "dumbbell", mods: ["allenamenti", "costanza"], metrics: ["exercise_min", "exercise_count"] },
+  { id: "movimento", title: "Movimento", color: "orange", art: "sneaker", metrics: ["steps", "distance_m", "floors", "active_zone_minutes", "active_calories", "total_calories", "sedentary_min"] },
+  { id: "riunioni", title: "Carico riunioni", color: "blue2", art: "meet", mods: ["riunioni"] },
+  { id: "corpo", title: "Temperatura e corpo", color: "rose", art: "thermo", mods: ["temperatura"], metrics: ["body_fat_pct"] },
   { id: "vitali", title: "Parametri vitali", color: "teal2", art: "lungs", metrics: ["breathing_rate", "spo2_pct", "spo2_low_pct"] },
+  { id: "peso", title: "Peso", color: "dark", art: "scale", mods: ["peso"] },
 ];
 
 const STATUS = {
@@ -168,6 +206,35 @@ function cardData(key, ctx) {
     const avg = c.base ? `media ${fmtMetric(mod.metric, c.base.median)}` : "media in arrivo";
     return { date, big: bigMetric(mod.metric, c.value), line: avgLine(avg, c.tone), when: dayWord(date, ctx), tone: c.tone };
   }
+  if (key === "regolarita") {
+    const date = refDate("sleep_duration", ctx);
+    const r = regularity(ctx.ds, date);
+    return { big: `<b>${r.score == null ? "—" : r.score}</b><small>/100</small>`, ring: r.score, line: avgLine(r.score == null ? "servono almeno 4 notti" : `${r.label} · ${r.n} notti`, r.score == null ? "none" : r.score >= 65 ? "in" : "downb"), when: dayWord(date, ctx) };
+  }
+  if (key === "umore") {
+    const map = readLocal("mood"); const e = map[ctx.today];
+    const levels = dayRange(ctx.today, 7).map((d) => moodLevel(map[d])).filter((x) => x != null);
+    const mean = levels.length ? levels.reduce((a, b) => a + b, 0) / levels.length : null;
+    const has = e && MOOD_LEVELS[e.v];
+    return {
+      big: has ? `<b class="emoji">${MOOD_LEVELS[e.v][0]}</b>` : `<b>—</b>`,
+      line: avgLine(has ? MOOD_LEVELS[e.v][1] : "tocca per segnare", has ? "in" : "none"),
+      when: "oggi",
+    };
+  }
+  if (key === "riunioni") {
+    const t = meetingsDay(ctx.ds, ctx.today); const tm = meetingsDay(ctx.ds, addDays(ctx.today, 1));
+    if (!t && !tm) return { big: `<b>—</b>`, line: avgLine("calendario non letto", "none"), when: "" };
+    const cur = t || { n: 0, min: 0 };
+    const big = cur.min ? durParts(cur.min) : `<b>0</b><small>h</small>`;
+    const line = tm ? avgLine(`domani ${tm.n} · ${dur(tm.min)}`, tm.min >= 240 ? "downb" : "in") : avgLine(`${cur.n} ${cur.n === 1 ? "riunione" : "riunioni"}`, "in");
+    return { big, line, when: "oggi" };
+  }
+  if (key === "costanza") {
+    const wv = weeksView(ctx.ds, ctx.today);
+    const cur = wv.current;
+    return { big: `<b>${wv.streak}</b><small>${wv.streak === 1 ? "settimana" : "settimane"} di fila</small>`, line: avgLine(cur ? `questa sett. ${cur.active} su ${CONSIST.targetDays} giorni` : "—", cur && cur.ok ? "in" : "none"), when: "" };
+  }
   if (key === "recupero") {
     const r = recovery(ctx.ds, refDate("sleep_duration", ctx));
     const sc = r && r.score;
@@ -178,7 +245,7 @@ function cardData(key, ctx) {
     const prev = [1, 2, 3, 4].map((w) => workoutCount(ctx.ds, addDays(ctx.today, -7 * w), 7));
     const avg = prev.reduce((a, b) => a + b, 0) / prev.length;
     const tone = Math.abs(n - avg) < 1 ? "in" : n > avg ? "upg" : "downb";
-    return { big: `<b>${n}</b><small>${n === 1 ? "giorno su 7" : "giorni su 7"}</small>`, line: avgLine(`media ${dec(avg, 1)} a settimana`, tone), when: "" };
+    return { big: `<b>${n}</b><small>su 7</small>`, line: avgLine(`media ${dec(avg, 1)} a sett.`, tone) };
   }
   if (key === "alimentazione") {
     const g = ctx.g;
@@ -189,7 +256,7 @@ function cardData(key, ctx) {
     const st = goalState(m && m.kcal, g.kcal);
     return {
       big: `<b>${int(m && m.kcal)}</b><small>kcal</small>`,
-      line: avgLine(`obiettivo ${int(g.kcal[0])}–${int(g.kcal[1])} · prot. ${int(m && m.protein_g)} g`, st === "in" ? "in" : st ? "downb" : "none"),
+      line: avgLine(`obiettivo ${int(g.kcal[0])}`, st === "in" ? "in" : st ? "downb" : "none"),
       when: m ? dayWord(date, ctx) + (m.partial ? " · parziale" : "") : "", date,
     };
   }
@@ -205,29 +272,29 @@ function cardData(key, ctx) {
     const old = last && ws.length >= 2 ? ws[ws.length - 2] : null;
     const delta = last && old ? last.kg - old.kg : null;
     const tone = delta == null ? "none" : Math.abs(delta) < 0.3 ? "in" : delta > 0 ? "upn" : "downn";
-    const deltaTxt = delta == null ? "una sola pesata recente" : Math.abs(delta) < 0.15 ? `invariato dal ${shortDate(old.date)}` : `${delta > 0 ? "+" : ""}${dec(delta, 1)} dal ${shortDate(old.date)}`;
+    const deltaTxt = delta == null ? "una pesata" : Math.abs(delta) < 0.15 ? `come il ${shortDate(old.date)}` : `${delta > 0 ? "+" : ""}${dec(delta, 1)} dal ${shortDate(old.date)}`;
     return { big: last ? `<b>${dec(last.kg, 1)}</b><small>kg</small>` : `<b>—</b>`, line: avgLine(deltaTxt, tone), when: last ? shortDate(last.date) : "" };
   }
   if (key === "agenda") {
     const t = agendaFor(ctx.ds, ctx.today);
     const tm = agendaFor(ctx.ds, addDays(ctx.today, 1));
     if (t == null) return { big: `<b>—</b>`, line: avgLine("calendario non letto", "none"), list: "" };
-    const timed = (list) => list.filter((e) => !e.all_day);
-    const next = [...timed(t).map((e) => ({ ...e, d: "Oggi" })), ...timed(tm || []).map((e) => ({ ...e, d: "Domani" }))].slice(0, 3);
+    const timed = (list) => (list || []).filter((e) => !e.all_day);
+    const todayE = timed(t); const tomE = timed(tm);
+    const next = todayE[0] ? { ...todayE[0], tomorrow: false } : tomE[0] ? { ...tomE[0], tomorrow: true } : null;
+    if (!next) return { big: `<b>—</b>`, line: `<div class="avg"><span>Niente in agenda</span></div>` };
     return {
-      big: `<b>${timed(t).length}</b><small>oggi</small> <b>${timed(tm || []).length}</b><small>domani</small>`,
-      line: "",
-      list: next.length ? `<ul class="mini">${next.map((e) => `<li><span class="t">${esc(e.d)} ${esc(hm(e.start))}</span>${esc(e.title)}</li>`).join("")}</ul>` : `<p class="mini-empty">Nessun impegno con orario.</p>`,
+      big: next.tomorrow ? `<b>${esc(hm(next.start))}</b><small>domani</small>` : `<b>${esc(hm(next.start))}</b>`,
+      line: `<div class="avg"><span>${esc(next.title)}</span></div>`,
     };
   }
   if (key === "todo") {
     const v = todosView(ctx.ds, readLocal("todo"), ctx.today);
     if (!v) return { big: `<b>—</b>`, line: avgLine("lista non letta", "none"), list: "" };
-    const open = [...v.overdue, ...v.today, ...v.upcoming];
+    const open = v.overdue.length + v.today.length;
     return {
-      big: `<b>${v.today.length}</b><small>oggi</small> <b>${v.overdue.length}</b><small>in sospeso</small>`,
-      line: "",
-      list: open.length ? `<ul class="mini">${open.slice(0, 3).map((i) => `<li><span class="t">${esc(dayWord(i.date, ctx))}</span>${esc(i.text)}</li>`).join("")}</ul>` : `<p class="mini-empty">Niente in lista.</p>`,
+      big: `<b>${open}</b><small>da fare</small>`,
+      line: avgLine(open ? (v.overdue.length ? `${v.overdue.length} in sospeso` : "per oggi") : "niente in lista", open ? "none" : "in"),
     };
   }
   return { big: "", line: "" };
@@ -238,19 +305,19 @@ function ring(score, size = 64, stroke = 9) {
   const p = score == null ? 0 : Math.max(0, Math.min(100, score)) / 100;
   return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
     <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="${stroke}"/>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" class="arc" style="--c:${c.toFixed(1)}" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
     <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${size * 0.3}" font-weight="800" fill="currentColor">${score == null ? "—" : score}</text></svg>`;
 }
 
-function card(key, ctx) {
+function card(key, ctx, idx = 0) {
   const mod = MODS[key];
   const d = cardData(key, ctx);
-  const artBlock = key === "recupero" ? `<div class="ringart">${ring(d.ring, 92, 12)}</div>` : art(mod.art);
-  return `<button type="button" class="card c-${mod.color}${mod.wide ? " wide" : ""}${d.ring != null ? " has-ring" : ""}" data-go="x:${key}">
-    <div class="ct"><i>${ICONS[mod.icon]}</i>${esc(mod.title)}${d.when ? `<span class="when">${esc(d.when)}</span>` : ""}</div>
+  const title = mod.short || mod.title;
+  return `<button type="button" class="card c-${mod.color}" style="--i:${idx}" data-go="x:${key}">
+    <div class="ct"><i>${ICONS[mod.icon]}</i>${esc(title)}</div>
     <div class="cv">${d.big}</div>
-    ${d.line || ""}${d.list || ""}
-    ${artBlock}
+    ${d.line || ""}
+    ${art(mod.art)}
   </button>`;
 }
 
@@ -282,8 +349,7 @@ function hero(ctx) {
 }
 
 function topbar() {
-  const chip = state.mode === "demo" ? `<button type="button" class="chip demo" data-go="unlock">Demo · Sblocca i tuoi dati</button>` : `<span></span>`;
-  return `<div class="topbar">${chip}<span class="sp"></span>
+  return `<div class="topbar"><span class="sp"></span>
     <button type="button" class="pillbtn" data-go="migliora">Migliora l'app</button>
     <button type="button" class="pillbtn" data-go="novita">Novità</button></div>`;
 }
@@ -296,7 +362,10 @@ function viewHome(ctx) {
       <button type="button" class="primary" data-go="unlock">Sblocca</button>
       <button type="button" class="ghost" data-go="demo">Guarda la demo</button></section>`;
   }
-  return `${topbar()}${hero(ctx)}${banner}<section class="grid">${HOME.map((k) => card(k, ctx)).join("")}</section>
+  const keys = readHome();
+  return `${topbar()}${hero(ctx)}${banner}
+    <section class="grid">${keys.map((k, i) => card(k, ctx, i)).join("")}</section>
+    <button type="button" class="editpill" data-go="modifica">Modifica</button>
     <p class="foot">Aggiornato ${esc(updatedText(ctx))} · non è una diagnosi</p>`;
 }
 function updatedText(ctx) {
@@ -314,13 +383,13 @@ function tabbar(route) {
 
 // ---------------------------------------------------------------- charts
 const W = 340, H = 170, PL = 4, PR = 36, PT = 12, PB = 22;
-function frame(dates, max, min, ticks, fmt) {
+function frame(dates, max, min, ticks, fmt, xlabel) {
   const sw = (W - PL - PR) / dates.length;
   const y = (v) => PT + (1 - (v - min) / (max - min || 1)) * (H - PT - PB);
   const grid = ticks.map((t) => `<line x1="${PL}" x2="${W - PR}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="gl"/><text x="${W - PR + 6}" y="${(y(t) + 3.5).toFixed(1)}" class="yl">${esc(fmt(t))}</text>`).join("");
   const xl = dates.map((d, i) => {
-    const show = dates.length <= 8 || i % 7 === (dates.length - 1) % 7;
-    return show ? `<text x="${(PL + sw * i + sw / 2).toFixed(1)}" y="${H - 6}" class="xl" text-anchor="middle">${dates.length <= 8 ? initial(d) : Number(d.slice(8))}</text>` : "";
+    const show = xlabel || dates.length <= 8 || i % 7 === (dates.length - 1) % 7;
+    return show ? `<text x="${(PL + sw * i + sw / 2).toFixed(1)}" y="${H - 6}" class="xl" text-anchor="middle">${xlabel ? esc(xlabel(d, i)) : dates.length <= 8 ? initial(d) : Number(d.slice(8))}</text>` : "";
   }).join("");
   return { sw, y, grid, xl, cx: (i) => PL + sw * i + sw / 2 };
 }
@@ -344,16 +413,19 @@ function svgWrap(inner, dates, cls = "") {
 function chartBars(dates, vals, opts) {
   const known = vals.filter((v) => v != null);
   const goal = opts.goal;
-  const maxV = Math.max(1, ...known, goal ? goal[1] * 1.08 : 0);
-  const t = niceTicks(0, maxV, 3);
-  const f = frame(dates, t.hi, 0, t.ticks, opts.fmt || ((v) => int(v)));
+  const maxV = opts.max || Math.max(1, ...known, goal ? goal[1] * 1.08 : 0);
+  let t;
+  if (opts.fixedTicks) t = { hi: opts.max, ticks: opts.fixedTicks };
+  else if (opts.hours) { const th = niceTicks(0, maxV / 60, 3); t = { hi: th.hi * 60, ticks: th.ticks.map((x) => x * 60) }; }
+  else t = niceTicks(0, maxV, 3);
+  const f = frame(dates, t.hi, 0, t.ticks, opts.fmt || (opts.hours ? (v) => `${Math.round(v / 60)} h` : (v) => int(v)), opts.xlabel);
   const bw = Math.max(3, Math.min(26, f.sw * 0.62));
   let body = "";
   if (goal) body += `<rect x="${PL}" width="${W - PL - PR}" y="${f.y(goal[1]).toFixed(1)}" height="${Math.max(2, f.y(goal[0]) - f.y(goal[1])).toFixed(1)}" class="band"/>`;
   vals.forEach((v, i) => {
     if (v == null) return;
     const y0 = f.y(v);
-    body += `<rect x="${(f.cx(i) - bw / 2).toFixed(1)}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5, H - PB - y0).toFixed(1)}" rx="${Math.min(5, bw / 2)}" class="bar${dates[i] === state.sel ? " on" : ""}${opts.partial && opts.partial(i) ? " partial" : ""}" style="fill:var(--k)"/>`;
+    body += `<rect x="${(f.cx(i) - bw / 2).toFixed(1)}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5, H - PB - y0).toFixed(1)}" rx="${Math.min(5, bw / 2)}" class="bar${dates[i] === state.sel ? " on" : ""}${opts.partial && opts.partial(i) ? " partial" : ""}" style="fill:${opts.fill ? opts.fill(i) : "var(--k)"}"/>`;
   });
   if (opts.dots) opts.dots.forEach((on, i) => { if (on) body += `<circle cx="${f.cx(i).toFixed(1)}" cy="${H - PB - 5}" r="3.2" class="dot2"/>`; });
   if (opts.avg && known.length) {
@@ -387,10 +459,11 @@ function chartRange(dates, rows, opts) {
   let lo = Math.min(...known.map((r) => r.lo), opts.band ? opts.band[0] : Infinity);
   let hi = Math.max(...known.map((r) => r.hi), opts.band ? opts.band[1] : -Infinity);
   if (!known.length) { lo = 0; hi = 1; }
-  const t = niceTicks(lo - (hi - lo) * 0.08, hi + (hi - lo) * 0.08, 3);
-  const f = frame(dates, t.hi, t.lo, t.ticks, (v) => int(v));
+  const t = opts.ticks ? { lo: Math.min(...opts.ticks), hi: Math.max(...opts.ticks), ticks: opts.ticks } : niceTicks(lo - (hi - lo) * 0.08, hi + (hi - lo) * 0.08, 3);
+  const f = frame(dates, t.hi, t.lo, t.ticks, opts.fmt || ((v) => int(v)));
   const bw = Math.max(4, Math.min(14, f.sw * 0.45));
   let body = "";
+  (opts.lines || []).forEach((v) => { body += `<line x1="${PL}" x2="${W - PR}" y1="${f.y(v).toFixed(1)}" y2="${f.y(v).toFixed(1)}" class="avgln"/>`; });
   if (opts.band) body += `<rect x="${PL}" width="${W - PL - PR}" y="${f.y(opts.band[1]).toFixed(1)}" height="${(f.y(opts.band[0]) - f.y(opts.band[1])).toFixed(1)}" class="band"/>`;
   rows.forEach((r, i) => {
     if (!r) return;
@@ -421,16 +494,17 @@ function chartLine(dates, vals, opts = {}) {
 function sheetHero(key, ctx, opts = {}) {
   const mod = MODS[key] || opts.mod;
   const d = opts.data || cardData(key, ctx);
-  const artBlock = key === "recupero" ? `<div class="ringart">${ring(d.ring, 104, 13)}</div>` : art(mod.art);
+  const artBlock = d.ring != null ? `<div class="ringart">${ring(d.ring, 104, 13)}</div>` : art(mod.art);
   return `<div class="card hero-card c-${mod.color}"><div class="ct"><i>${ICONS[mod.icon]}</i>${esc(opts.title || mod.title)}${d.when ? `<span class="when">${esc(d.when)}</span>` : ""}</div>
     <div class="cv">${d.big}</div>${d.line || ""}${artBlock}</div>`;
 }
 function rangeSeg(options = [7, 30]) {
+  if (!options.length) return "";
   return `<div class="seg">${options.map((n) => `<button type="button" class="${state.range === n ? "on" : ""}" data-go="range:${n}">${n === 999 ? "Tutto" : n + "G"}</button>`).join("")}</div>`;
 }
-function trendCard(title, date, valueLine, breakdown, source, chartHtml, options) {
+function trendCard(title, date, valueLine, breakdown, source, chartHtml, options, dateLabel) {
   return `<section class="panel trend" id="trend"><div class="ph"><h3>${esc(title)}</h3>${rangeSeg(options)}</div>
-    <p class="tdate">${esc(fullDate(date))}</p>
+    <p class="tdate">${esc(dateLabel || fullDate(date))}</p>
     <p class="tval">${valueLine}</p>
     ${breakdown ? `<p class="tbreak">${breakdown}</p>` : ""}
     ${chartHtml}
@@ -497,20 +571,26 @@ function sheetMetric(metricId, ctx, key) {
   } else {
     const vals = dates.map((d) => valueOf(ctx.map.get(d), metricId));
     valueLine = `<b>${esc(fmtMetric(metricId, v))}</b>`;
-    chartHtml = chartLine(dates, vals, { minSpan: m.floor * 3, fmt: (x) => dec(x, m.kind === "num" ? 1 : 0) });
+    chartHtml = chartLine(dates, vals, { minSpan: m.floor * 3, fmt: (x) => dec(x, m.kind === "num" || m.kind === "temp" ? 1 : 0) });
   }
   const color = mod.color;
   const heroData = key ? null : { big: bigMetric(metricId, valueOf(ctx.map.get(def), metricId)), line: avgLine((() => { const c = compare(ctx, metricId, def); return c.base ? `media ${fmtMetric(metricId, c.base.median)}` : "media in arrivo"; })(), compare(ctx, metricId, def).tone), when: dayWord(def, ctx) };
   const body = `${sheetHero(key || "_", ctx, { mod, data: heroData || undefined })}
     <div class="c-${color}">${trendCard("Andamento", date, valueLine, breakdown, srcOf(ctx, date, field), chartHtml)}</div>
     ${exploreLink(date, color)}
+    ${key === "sonno" ? regLink(ctx) : ""}
     <p class="insight">${esc(insight(metricId, ctx, date))}</p>
     <p class="muted small">${esc(m.name)}: ${esc(dirText(m))} Confronto con la mediana dei tuoi 30 giorni precedenti.</p>`;
   return sheetFrame(mod.title, body);
 }
+function regLink(ctx) {
+  const r = regularity(ctx.ds, refDate("sleep_duration", ctx));
+  return `<button type="button" class="explore c-purple" data-go="x:regolarita"><span>Regolarità del sonno${r.score != null ? ` · <b>${r.score}</b>/100, ${esc(r.label.toLowerCase())}` : ""}</span>${ICONS.chev}</button>`;
+}
 function dirText(m) {
   return m.dir === "up" ? "più alto del solito è il lato favorevole." : m.dir === "down" ? "più basso del solito è il lato favorevole." : "solo descrizione.";
 }
+function hasData(ctx, metricId) { return ctx.ds.days.some((d) => valueOf(d, metricId) != null); }
 function catOf(metricId) { return CATS.find((c) => (c.metrics || []).includes(metricId)) || CATS[0]; }
 function ensureSel(def, forKey) {
   if (state.selFor !== forKey) { state.sel = def; state.selFor = forKey; }
@@ -620,7 +700,8 @@ function sheetTraining(ctx) {
     <div class="c-orange2">${trendCard("Andamento", date, `<b>${dur(tot || null)}</b> dal dispositivo, ${t.diary.length} nel diario`, "Barre: minuti delle sessioni Fitbit. Pallino: allenamento scritto nel diario di Max.", "Fonti: Google Health e diario allenamenti", chartBars(dates, mins, { dots, fmt: (x) => int(x) }))}</div>
     <section class="panel"><div class="ph"><h3>Dal diario di Max</h3></div>${dia}</section>
     <section class="panel"><div class="ph"><h3>Dal dispositivo</h3></div>${dev}</section>
-    ${exploreLink(date, "orange2")}`;
+    ${exploreLink(date, "orange2")}
+    <button type="button" class="explore c-orange2" data-go="x:costanza"><span>Costanza settimanale · <b>${weeksView(ctx.ds, ctx.today).streak}</b> ${weeksView(ctx.ds, ctx.today).streak === 1 ? "settimana" : "settimane"} di fila</span>${ICONS.chev}</button>`;
   return sheetFrame("Allenamenti", body);
 }
 
@@ -693,8 +774,8 @@ function modRow(key, ctx) {
   return `<li class="mrow" data-go="x:${key}">${art(mod.art, "art sm")}<div><b>${esc(mod.title)}</b><span class="st none">${esc((d.line || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || d.when || "")}</span></div><div class="r big">${esc(txt)}</div></li>`;
 }
 function catCount(cat, ctx) {
-  if (cat.metrics && cat.metrics.length) {
-    const rows = cat.metrics.map((id) => compare(ctx, id, refDate(id, ctx))).filter((c) => c.value != null);
+  if (cat.metrics && cat.metrics.some((id) => hasData(ctx, id))) {
+    const rows = cat.metrics.filter((id) => hasData(ctx, id)).map((id) => compare(ctx, id, refDate(id, ctx))).filter((c) => c.value != null);
     const hot = rows.filter((c) => c.z != null && Math.abs(c.z) >= METHOD.zMild).length;
     return `${hot} di ${rows.length} in evidenza`;
   }
@@ -703,6 +784,11 @@ function catCount(cat, ctx) {
   if (k === "integratori") { const s = supplementsFor(ctx.ds, readLocal("supp"), ctx.today); return `${s.filter((x) => x.done).length} di ${s.length} presi oggi`; }
   if (k === "agenda") { const a = agendaFor(ctx.ds, ctx.today); return a ? `${a.filter((e) => !e.all_day).length} impegni oggi` : "non letto"; }
   if (k === "todo") { const v = todosView(ctx.ds, readLocal("todo"), ctx.today); return v ? `${v.overdue.length + v.today.length} da fare` : "—"; }
+  if (k === "recupero") { const r = recovery(ctx.ds, refDate("sleep_duration", ctx)); return r && r.score != null ? `${r.score} su 100, ${r.label.toLowerCase()}` : "servono più notti"; }
+  if (k === "umore") { const e = readLocal("mood")[ctx.today]; return e && MOOD_LEVELS[e.v] ? `oggi: ${MOOD_LEVELS[e.v][1].toLowerCase()}` : "segna come stai"; }
+  if (k === "riunioni") { const t = meetingsDay(ctx.ds, ctx.today); return t ? `${dur(t.min)} oggi` : "non letto"; }
+  if (k === "peso") { const l = weightSeries(ctx.ds).at(-1); return l ? `${dec(l.kg, 1)} kg il ${shortDate(l.date)}` : "nessuna pesata"; }
+  if (k === "temperatura") { const v = valueOf(ctx.map.get(refDate("skin_temp_delta", ctx)), "skin_temp_delta"); return v == null ? "—" : `${v > 0 ? "+" : ""}${dec(v, 2)} °C`; }
   return "";
 }
 function sheetLista(ctx) {
@@ -715,13 +801,14 @@ function sheetLista(ctx) {
 }
 function sheetCat(id, ctx) {
   const cat = CATS.find((c) => c.id === id) || CATS[0];
-  const rows = [...(cat.mods || []).map((k) => modRow(k, ctx)), ...(cat.metrics || []).filter((mid) => metricById(mid)).map((mid) => metricRow(mid, ctx))].join("");
+  const rows = [...(cat.mods || []).map((k) => modRow(k, ctx)), ...(cat.metrics || []).filter((mid) => metricById(mid) && hasData(ctx, mid)).map((mid) => metricRow(mid, ctx))].join("");
   return sheetFrame(cat.title, `<ul class="mrows">${rows}</ul>`);
 }
+const MOD_ALIAS = { regolarita: ["orari", "sonno regolare", "bedtime"], costanza: ["serie", "streak", "palestra", "yoga"], riunioni: ["call", "meeting", "calendario"], umore: ["mood", "diario"], temperatura: ["pelle", "temp"], sonno: ["regolarità"] };
 function searchResults(q, ctx) {
   const s = q.trim().toLowerCase();
   if (!s) return "";
-  const mods = Object.keys(MODS).filter((k) => MODS[k].title.toLowerCase().includes(s));
+  const mods = Object.keys(MODS).filter((k) => MODS[k].title.toLowerCase().includes(s) || (MOD_ALIAS[k] || []).some((a) => a.includes(s)));
   const mets = METRICS.filter((m) => !MOD_BY_METRIC[m.id] && (m.name.toLowerCase().includes(s) || (m.aliases || []).some((a) => a.includes(s))) && CATS.some((c) => (c.metrics || []).includes(m.id)));
   const rows = [...mods.map((k) => modRow(k, ctx)), ...mets.map((m) => metricRow(m.id, ctx))];
   return rows.length ? `<ul class="mrows">${rows.join("")}</ul>` : `<p class="muted">Nessun risultato per «${esc(q)}».</p>`;
@@ -730,7 +817,7 @@ function sheetCerca(ctx) {
   return sheetFrame("Cerca", `<label class="searchfield">${ICONS.search}<input id="q" type="search" placeholder="Sonno, pasti, peso…" value="${esc(state.q)}" autocomplete="off"></label><div id="results">${searchResults(state.q, ctx)}</div>`);
 }
 
-const MOODS = [["😄", "Benissimo"], ["🙂", "Bene"], ["😐", "Così così"], ["😕", "Giù"], ["😫", "Stanco"]];
+const MOODS = MOOD_LEVELS;
 function sheetMedia(ctx) {
   const expr = ctx.rep.expression;
   const mood = readLocal("mood")[ctx.today];
@@ -741,13 +828,120 @@ function sheetMedia(ctx) {
     <p class="muted small">«Nella tua media» vuol dire entro ${METHOD.zMild} scarti tipici dalla tua mediana dei 30 giorni prima. Non è una diagnosi.</p>`;
   return sheetFrame("Nella tua media", body);
 }
+const moodColor = (lv) => ["#e03131", "#f08c00", "#f2c200", "#74b816", "#22a75a"][lv - 1];
 function sheetUmore(ctx) {
   const map = readLocal("mood"); const cur = map[ctx.today] || {};
-  const body = `<p class="muted">Come ti senti oggi, ${esc(longDate(ctx.today))}?</p>
-    <div class="moods">${MOODS.map(([e, l], i) => `<button type="button" class="${cur.v === i ? "on" : ""}" data-go="mood:${i}"><span>${e}</span>${esc(l)}</button>`).join("")}</div>
-    <label class="note">Una nota (resta su questo telefono)<textarea id="moodnote" rows="3" maxlength="500">${esc(cur.n || "")}</textarea></label>
-    <h3 class="sub">Ultimi giorni</h3><ul class="kv">${dayRange(ctx.today, 7).reverse().map((d) => `<li><span>${esc(fullDate(d))}</span><b>${map[d] && MOODS[map[d].v] ? MOODS[map[d].v][0] : "—"}</b></li>`).join("")}</ul>`;
-  return sheetFrame("Diario dell'umore", body);
+  ensureSel(ctx.today, "umore");
+  const date = state.sel;
+  const dates = windowDates(ctx, date);
+  const vals = dates.map((d) => moodLevel(map[d]));
+  const known = vals.filter((v) => v != null);
+  const selE = map[date];
+  const valueLine = selE && MOOD_LEVELS[selE.v] ? `<b>${MOOD_LEVELS[selE.v][0]} ${esc(MOOD_LEVELS[selE.v][1])}</b>` : "<b>—</b> non segnato";
+  const mean = (n) => { const l = dayRange(ctx.today, n).map((d) => moodLevel(map[d])).filter((x) => x != null); return l.length ? { m: l.reduce((a, b) => a + b, 0) / l.length, n: l.length } : null; };
+  const m7 = mean(7); const m30 = mean(30);
+  const chart = known.length
+    ? chartBars(dates, vals, { max: 5, fixedTicks: [1, 3, 5], fmt: (v) => (MOOD_LEVELS[5 - v] ? MOOD_LEVELS[5 - v][0] : ""), fill: (i) => (vals[i] ? moodColor(vals[i]) : "var(--k)") })
+    : `<p class="muted empty">Ancora nessun giorno segnato. Tocca una faccina qui sopra: basta un tocco al giorno.</p>`;
+  const body = `${sheetHero("umore", ctx)}
+    <section class="panel"><div class="ph"><h3>Come stai oggi?</h3></div>
+    <p class="muted small" style="margin:0 0 4px">${esc(fullDate(ctx.today))}. Un tocco, e puoi cambiarlo. Tocca di nuovo per toglierlo.</p>
+    <div class="moods">${MOOD_LEVELS.map(([e, l], i) => `<button type="button" class="${cur.v === i ? "on" : ""}" data-go="mood:${i}"><span>${e}</span>${esc(l)}</button>`).join("")}</div>
+    <label class="note">Una nota, se vuoi (resta su questo telefono)<textarea id="moodnote" rows="2" maxlength="500">${esc(cur.n || "")}</textarea></label></section>
+    <div class="c-amber">${trendCard("Andamento", date, valueLine, selE && selE.n ? `Nota: ${esc(selE.n)}` : "", "Solo su questo telefono: l'umore non entra nei dati cifrati e non viene mai inviato.", chart)}</div>
+    <section class="panel"><h3>Medie</h3><ul class="kv">
+      <li><span>Ultimi 7 giorni</span><b>${m7 ? `${dec(m7.m, 1)} su 5 · ${m7.n} ${m7.n === 1 ? "giorno" : "giorni"}` : "—"}</b></li>
+      <li><span>Ultimi 30 giorni</span><b>${m30 ? `${dec(m30.m, 1)} su 5 · ${m30.n} ${m30.n === 1 ? "giorno" : "giorni"}` : "—"}</b></li></ul>
+    <p class="muted small">Scala a 5 livelli: 5 benissimo, 1 stanco. L'umore è salvato solo in questo browser (localStorage). Se cancelli i dati del sito o cambi telefono, si perde: l'esportazione zip dal menu lo include.</p></section>`;
+  return sheetFrame("Umore", body);
+}
+
+function sheetRegularity(ctx) {
+  const def = refDate("sleep_duration", ctx);
+  ensureSel(def, "regolarita");
+  const date = state.sel;
+  const dates = windowDates(ctx, date);
+  const rows = dates.map((d) => { const s = sleepTimes(ctx.ds, d); return s ? { lo: -(s.wake + 1440), hi: -s.bed } : null; });
+  const r7 = regularity(ctx.ds, def, REG.windowDays); const r30 = regularity(ctx.ds, def, 30);
+  const rw = state.range === 30 ? r30 : r7;
+  const sel = sleepTimes(ctx.ds, date);
+  const known = rows.filter(Boolean);
+  const ticks = []; if (known.length) { const lo = Math.floor(Math.min(...known.map((x) => x.lo)) / 120) * 120; const hi = Math.ceil(Math.max(...known.map((x) => x.hi)) / 120) * 120; for (let v = lo; v <= hi; v += 120) ticks.push(v); }
+  const chart = chartRange(dates, rows, { ticks: ticks.length ? ticks : [-1440, -1920], fmt: (v) => clockText(-v), lines: rw.score != null ? [-rw.bedMean, -(rw.wakeMean + 1440)] : [] });
+  const valueLine = sel ? `<b>${clockText(sel.bed)} → ${clockText(sel.wake)}</b>` : "<b>—</b>";
+  const breakdown = sel ? `${dur(sel.dur)} di sonno. Le linee tratteggiate sono l'orario medio a letto e di sveglia del periodo.` : "Nessuna sessione di sonno in questo giorno.";
+  const kv = rw.score == null ? `<li><span>Notti</span><b>${rw.n}: ne servono almeno ${REG.minNights}</b></li>` : `
+      <li><span>A letto, in media</span><b>${clockText(rw.bedMean)} · ±${dur(rw.sdBed)}</b></li>
+      <li><span>Sveglia, in media</span><b>${clockText(rw.wakeMean)} · ±${dur(rw.sdWake)}</b></li>
+      <li><span>Notti usate</span><b>${rw.n} su ${state.range === 30 ? 30 : REG.windowDays}</b></li>
+      <li><span>Punteggio 7 giorni</span><b>${r7.score == null ? "—" : `${r7.score}/100`}</b></li>
+      <li><span>Punteggio 30 giorni</span><b>${r30.score == null ? "—" : `${r30.score}/100`}</b></li>`;
+  const body = `${sheetHero("regolarita", ctx)}
+    <div class="c-purple">${trendCard("Orari delle notti", date, valueLine, breakdown, "Fonte: sessioni di sonno Fitbit (RingConn dove manca), via Google Health", chart)}</div>
+    <section class="panel"><h3>Da cosa nasce</h3><ul class="kv">${kv}</ul>
+    <p class="muted small">Il punteggio è 100 meno ${dec(REG.perMin, 1)} volte la media di due scarti tipici, quello dell'orario in cui vai a letto e quello della sveglia, in minuti: 0 min di variazione = 100, 30 min = ${Math.round(100 - REG.perMin * 30)}, 60 min = ${Math.round(100 - REG.perMin * 60)}. Si usa la finestra di ${REG.windowDays} giorni che finisce nel giorno di riferimento, con almeno ${REG.minNights} notti. Dopo mezzanotte conta come tardi: 23:40 e 00:20 distano 40 minuti. Un sonnellino lungo scelto come sessione principale può spostare la media. Non è una diagnosi.</p></section>
+    <p class="muted small">Etichette: 80+ molto regolare, 65–79 abbastanza regolare, 50–64 variabile, sotto 50 irregolare.</p>`;
+  return sheetFrame("Regolarità del sonno", body);
+}
+
+function sheetMeetings(ctx) {
+  const mt = ctx.ds.life && ctx.ds.life.meetings;
+  if (!mt) return sheetFrame("Carico riunioni", `<p class="muted">Il calendario di lavoro non è ancora stato letto.</p>`);
+  ensureSel(ctx.today, "riunioni");
+  const date = state.sel;
+  const dates = windowDates(ctx, date);
+  const vals = dates.map((d) => { const x = meetingsDay(ctx.ds, d); return x ? x.min : null; });
+  const day = meetingsDay(ctx.ds, date);
+  const plural = (n) => `${n} ${n === 1 ? "riunione" : "riunioni"}`;
+  const valueLine = day ? `<b>${esc(dur(day.min))}</b> in ${plural(day.n)}` : "<b>—</b>";
+  const breakdown = day ? (day.weekday ? `Tempo libero tra le ${mt.window[0]} e le ${mt.window[1]}: ${dur(day.free_min)} · ${day.free_blocks} ${day.free_blocks === 1 ? "blocco" : "blocchi"} da almeno ${mt.min_free_block} min · il più lungo ${dur(day.longest_free_min)}` : "Fine settimana: non conto il tempo libero.") : "Nessun dato per questo giorno.";
+  const tm = meetingsDay(ctx.ds, addDays(ctx.today, 1)); const td = meetingsDay(ctx.ds, ctx.today);
+  const nextRow = (label, x) => `<li><span>${label}</span><b>${x ? `${esc(dur(x.min))} · ${plural(x.n)}${x.weekday ? ` · libero ${esc(dur(x.free_min))}` : ""}` : "—"}</b></li>`;
+  const mc = meetingCorrelation(ctx.ds, ctx.today);
+  let corr;
+  if (!mc || !mc.enough) corr = `<p class="muted">Servono almeno 8 giorni feriali con la notte dopo misurata (adesso ${mc ? mc.n : 0}).</p>`;
+  else {
+    const f = (x) => (x == null ? "—" : dec(x, 2));
+    const strength = (r) => (r == null ? "n.d." : Math.abs(r) < 0.2 ? "nessun legame netto" : `${Math.abs(r) < 0.4 ? "legame debole" : "legame moderato"} ${r < 0 ? "negativo" : "positivo"}`);
+    corr = `<ul class="kv">
+      <li><span>Giorni più pieni (da ${esc(dur(mc.medianMin))} in su), ${mc.heavy.n}</span><b>notte dopo ${esc(dur(mc.heavy.sleep))} · recupero ${mc.heavy.rec == null ? "—" : Math.round(mc.heavy.rec)}</b></li>
+      <li><span>Giorni più leggeri, ${mc.light.n}</span><b>notte dopo ${esc(dur(mc.light.sleep))} · recupero ${mc.light.rec == null ? "—" : Math.round(mc.light.rec)}</b></li>
+      <li><span>Ore in call e sonno della notte dopo</span><b>r = ${f(mc.rSleep)}: ${strength(mc.rSleep)}</b></li>
+      <li><span>Ore in call e recupero del mattino dopo</span><b>r = ${f(mc.rRec)}: ${strength(mc.rRec)}</b></li></ul>
+      <p class="muted small">${mc.n} giorni feriali. r va da −1 a +1, 0 vuol dire nessun legame. Con così pochi giorni è un indizio, non una prova, e non dice che le riunioni siano la causa.</p>`;
+  }
+  const body = `${sheetHero("riunioni", ctx)}
+    <div class="c-blue2">${trendCard("Ore in riunione", date, valueLine, breakdown, "Fonte: calendario di lavoro (Google Calendar). Salvo solo durate e conteggi, mai i titoli.", chartBars(dates, vals, { hours: true, avg: true, partial: (i) => dates[i] === ctx.today }))}</div>
+    <section class="panel"><h3>Oggi e domani</h3><ul class="kv">${nextRow("Oggi", td)}${nextRow("Domani", tm)}</ul></section>
+    <section class="panel"><h3>Con il sonno e il recupero</h3>${corr}</section>
+    <section class="panel"><h3>Come conto</h3><p class="muted small">Una riunione è un evento con orario, con altri invitati o un link di videochiamata, che non hai rifiutato né è annullato. Le sovrapposizioni contano una volta. Gli eventi senza invitati (blocchi per te) non sono riunioni ma occupano il calendario: il tempo libero è quello tra le ${mt.window[0]} e le ${mt.window[1]} nei giorni feriali, in blocchi da almeno ${mt.min_free_block} minuti.</p></section>`;
+  return sheetFrame("Carico riunioni", body);
+}
+
+const KIND_LABEL = { gym: "Palestra", yoga: "Yoga", sport: "Altro sport" };
+const KIND_COLOR = { gym: "var(--orange2)", yoga: "var(--violet)", sport: "var(--cyan)" };
+function sheetConsistency(ctx) {
+  const wv = weeksView(ctx.ds, ctx.today);
+  const weeks = wv.weeks;
+  const cur = wv.current || weeks.at(-1);
+  ensureSel(cur ? cur.start : ctx.today, "costanza");
+  const selWeek = weeks.find((w) => w.start === state.sel) || cur;
+  const dates = weeks.map((w) => w.start);
+  const vals = weeks.map((w) => w.active);
+  const chart = chartBars(dates, vals, { goal: [CONSIST.targetDays, CONSIST.targetDays], max: 7, fixedTicks: [0, 3, 7], xlabel: (d) => shortDate(d).replace(".", ""), fill: (i) => (weeks[i].ok ? "var(--okc)" : "var(--k)"), partial: (i) => weeks[i].current && !weeks[i].ok });
+  const dow = ["L", "M", "M", "G", "V", "S", "D"];
+  const dots = (w) => `<div class="wk">${w.days.map((d, i) => `<i class="${d.future ? (d.planned ? "plan" : "fut") : d.kinds.length ? "on" : ""}" style="--d:${i}${d.kinds.length ? `;background:${KIND_COLOR[d.kinds[0]]}` : ""}">${d.kinds.length > 1 ? "+" : ""}</i>`).join("")}</div>`;
+  const list = weeks.slice().reverse().map((w) => `<li class="wkrow ${w.ok ? "ok" : ""}"><div><b>${esc(shortDate(w.start))} – ${esc(shortDate(addDays(w.start, 6)))}</b><span>${w.current ? "in corso · " : ""}${w.active} ${w.active === 1 ? "giorno attivo" : "giorni attivi"}${w.gym ? ` · palestra ${w.gym}` : ""}${w.yoga ? ` · yoga ${w.yoga}` : ""}${w.sport ? ` · sport ${w.sport}` : ""}</span></div>${dots(w)}</li>`).join("");
+  const sw = selWeek;
+  const valueLine = sw ? `<b>${sw.active} ${sw.active === 1 ? "giorno" : "giorni"}</b> attivi su 7` : "<b>—</b>";
+  const breakdown = sw ? sw.days.map((d, i) => `${dow[i]}: ${d.kinds.length ? d.kinds.map((k) => KIND_LABEL[k]).join(" + ") : d.planned ? "yoga in calendario" : d.future ? "da venire" : "riposo"}`).join(" · ") : "";
+  const body = `${sheetHero("costanza", ctx)}
+    <div class="c-orange2">${trendCard("Settimane", sw ? sw.start : ctx.today, valueLine, breakdown, "Fonti: diario di Max, calendario Yoga, sessioni Fitbit", chart, [], sw ? `Settimana dal ${shortDate(sw.start)} al ${shortDate(addDays(sw.start, 6))}` : "")}</div>
+    <section class="panel"><div class="ph"><h3>Settimana per settimana</h3></div>
+    <div class="legend wkl">${Object.entries(KIND_LABEL).map(([k, l]) => `<span><i style="background:${KIND_COLOR[k]}"></i>${l}</span>`).join("")}<span><i class="hol"></i>Yoga in arrivo</span></div>
+    <div class="wkhead">${dow.map((x) => `<i>${x}</i>`).join("")}</div><ul class="wkrows">${list}</ul></section>
+    <section class="panel"><h3>Come conto</h3><p class="muted small">Un giorno è attivo se c'è almeno una sessione: palestra o altro sport dal diario di Max, una sessione Fitbit di almeno 20 minuti (le camminate normali non contano) oppure lo Yoga in calendario. Una settimana, da lunedì a domenica, è «ok» con almeno ${CONSIST.targetDays} giorni attivi, e la serie conta le settimane ok di fila fino a oggi. Lo Yoga è preso dal calendario: conta anche se non c'è la conferma che tu ci sia andato.${weeks[0] && weeks[0].partial ? " La prima settimana ha dati solo dal 22/10." : ""}</p></section>`;
+  return sheetFrame("Costanza", body);
 }
 function sheetFonti(ctx) {
   const life = ctx.ds.life || {};
@@ -763,15 +957,75 @@ function sheetFonti(ctx) {
   return sheetFrame("Fonti e metodo", body);
 }
 function sheetNovita() {
-  return sheetFrame("Novità", `<section class="panel"><h3>Immy 2</h3><ul class="bul">
-    <li>Nuova Home con la faccina e le schede colorate.</li><li>Recupero: un punteggio unico da sonno, HRV e FC a riposo.</li>
-    <li>Alimentazione: calorie e proteine dal diario di Max, contro l'obiettivo massa.</li><li>Integratori: creatina e omega-3, con la serie di giorni.</li>
-    <li>Agenda di oggi e domani, cose da fare, allenamenti dal diario accanto al Fitbit, trend del peso.</li>
-    <li>Ogni scheda ha l'andamento a 7 o 30 giorni: tocca o scorri il grafico per leggere un giorno.</li><li>Lista e ricerca per categorie.</li></ul></section>`);
+  return sheetFrame("Novità", `<section class="panel"><h3>Immy 3</h3><ul class="bul">
+    <li>Home più semplice: faccina, stato del recupero e 8 schede tutte uguali.</li>
+    <li>Tocca «Andamento» per aprire il Recupero. Tocca «Modifica» per scegliere quali schede vedere e in che ordine (massimo 8, resta su questo telefono).</li>
+    <li>Regolarità del sonno, costanza degli allenamenti, carico riunioni, temperatura, integratori e cose da fare stanno in Lista e nelle schede di dettaglio.</li>
+    <li>Umore: un tocco al giorno, solo su questo telefono, con il grafico a 7 e 30 giorni.</li>
+    <li>Ogni scheda ha l'andamento a 7 o 30 giorni: tocca o scorri il grafico per leggere un giorno.</li></ul></section>`);
 }
 function sheetMigliora() {
   return sheetFrame("Migliora l'app", `<section class="panel"><p>Cosa vorresti vedere? Scrivilo a Marco in chat: l'app non manda niente da sola.</p>
     <p class="muted small">Idee già in lista: diario dell'umore nei grafici, idratazione, obiettivo passi.</p></section>`);
+}
+
+function sheetModifica() {
+  const on = readHome();
+  const off = HOME_POOL.filter((k) => !on.includes(k));
+  const row = (k, enabled) => {
+    const mod = MODS[k];
+    const full = !enabled && on.length >= HOME_MAX;
+    return `<li class="editrow${enabled ? " on" : ""}" data-key="${esc(k)}">
+      ${enabled ? `<button type="button" class="drag" aria-label="Trascina per riordinare">${ICONS.grip}</button>` : `<span class="drag off"></span>`}
+      ${art(mod.art, "art sm")}
+      <b>${esc(mod.title)}</b>
+      <button type="button" class="tgl${enabled ? " on" : ""}" data-go="homeon:${esc(k)}" aria-pressed="${enabled}" ${full ? "disabled" : ""} aria-label="${enabled ? "Togli da Home" : "Metti in Home"}"></button>
+    </li>`;
+  };
+  const body = `<p class="muted">Fino a ${HOME_MAX} schede in Home, tutte della stessa misura. Le altre restano in Lista. Trascina i puntini per l'ordine.</p>
+    <ul class="editlist on">${on.map((k) => row(k, true)).join("")}</ul>
+    ${off.length ? `<h3 class="sub">In Lista</h3><ul class="editlist">${off.map((k) => row(k, false)).join("")}</ul>` : ""}
+    ${on.length >= HOME_MAX ? `<p class="muted small">Hai già ${HOME_MAX} schede in Home: toglierne una per aggiungerne un'altra.</p>` : ""}
+    <button type="button" class="ghost reset" data-go="homereset">Ripristina le 8 predefinite</button>`;
+  return sheetFrame("Modifica", body);
+}
+
+function attachHomeEdit(root) {
+  const list = root && root.querySelector("ul.editlist.on");
+  if (!list) return;
+  let key = null;
+  list.addEventListener("pointerdown", (e) => {
+    const h = e.target.closest(".drag");
+    if (!h || !list.contains(h) || h.classList.contains("off")) return;
+    const row = h.closest(".editrow");
+    key = row.dataset.key;
+    row.classList.add("dragging");
+    h.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  list.addEventListener("pointermove", (e) => {
+    if (!key) return;
+    const cur = list.querySelector(`.editrow[data-key="${key}"]`);
+    if (!cur) return;
+    const y = e.clientY;
+    for (const r of [...list.querySelectorAll(".editrow")]) {
+      if (r === cur) continue;
+      const b = r.getBoundingClientRect();
+      const mid = b.top + b.height / 2;
+      const before = [...list.children].indexOf(r) < [...list.children].indexOf(cur);
+      if (y < mid && before) { list.insertBefore(cur, r); break; }
+      if (y > mid && !before) { list.insertBefore(cur, r.nextSibling); break; }
+    }
+  });
+  const up = () => {
+    if (!key) return;
+    const order = [...list.querySelectorAll(".editrow")].map((r) => r.dataset.key);
+    writeHome(order);
+    key = null;
+    render();
+  };
+  list.addEventListener("pointerup", up);
+  list.addEventListener("pointercancel", up);
 }
 
 function sheetFrame(title, body, lista = false) {
@@ -803,6 +1057,10 @@ function sheetFor(route, ctx) {
       if (k === "todo") return sheetTodo(ctx);
       if (k === "allenamenti") return sheetTraining(ctx);
       if (k === "peso") return sheetWeight(ctx);
+      if (k === "umore") return sheetUmore(ctx);
+      if (k === "regolarita") return sheetRegularity(ctx);
+      if (k === "riunioni") return sheetMeetings(ctx);
+      if (k === "costanza") return sheetConsistency(ctx);
       if (MODS[k] && MODS[k].metric) return sheetMetric(MODS[k].metric, ctx, k);
       return "";
     }
@@ -816,10 +1074,13 @@ function sheetFor(route, ctx) {
     case "fonti": return sheetFonti(ctx);
     case "novita": return sheetNovita();
     case "migliora": return sheetMigliora();
+    case "modifica": return sheetModifica();
     default: return "";
   }
 }
-let lastRouteKey = "";
+let lastRouteKey = ""; let lastHadSheet = false;
+// What should animate in this render. Everything else re-renders silently, so a tap on a chart or a tick never replays an intro.
+const fx = { intro: true, charts: false, pop: "", forceMode: "", unlock: false };
 function render() {
   const route = parseRoute();
   const key = location.hash || "#/";
@@ -829,12 +1090,15 @@ function render() {
   if (key !== lastRouteKey && route.name !== "mod" && route.name !== "metric") state.selFor = "";
   if (state.range !== 7 && state.range !== 30 && !(route.name === "mod" && route.id === "peso")) state.range = 7;
   if (route.name === "mod" && route.id === "peso" && state.range === 7) state.range = 90;
-  if (route.name === "mod" && route.id === "peso" && state.range === 30 && false) state.range = 30;
   let ctx = null;
   if (state.dataset) ctx = context();
   const err = state.error ? `<p class="banner err">${esc(state.error)}</p>` : "";
   const sheet = sheetFor(route, ctx);
-  app.innerHTML = `<main class="home${sheet ? " under" : ""}">${err}${viewHome(ctx)}</main>${tabbar(route)}${sheet ? `<div class="layer">${sheet}</div>` : ""}`;
+  let mode = "";
+  if (sheet && key !== lastRouteKey) mode = fx.forceMode || (lastHadSheet ? "swap" : "up");
+  const f = { intro: fx.intro, charts: fx.charts, pop: fx.pop, unlock: fx.unlock };
+  fx.intro = false; fx.charts = false; fx.pop = ""; fx.forceMode = ""; fx.unlock = false;
+  app.innerHTML = `<main class="home${sheet ? " under" : ""}${f.intro ? " intro" : ""}${f.unlock ? " unlock" : ""}">${err}${viewHome(ctx)}</main>${tabbar(route)}${sheet ? `<div class="layer ${mode}">${sheet}</div>` : ""}`;
   document.body.classList.toggle("locked-scroll", Boolean(sheet));
   const body = app.querySelector(".sbody");
   if (body && keep) body.scrollTop = keep;
@@ -843,7 +1107,26 @@ function render() {
     const box = document.getElementById("results");
     if (box && ctx) box.innerHTML = searchResults(state.q, ctx);
   }
+  const layer = app.querySelector(".layer");
+  if (layer) attachSheetDrag(layer, () => { fx.forceMode = ""; go("#/"); });
+  if (route.name === "modifica") attachHomeEdit(app.querySelector(".sbody"));
+  if (mode) { countUp(layer, groupIt); drawCharts(layer); }
+  else if (f.charts && layer) drawCharts(layer);
+  if (f.intro && !sheet) countUp(app.querySelector(".home"), groupIt);
+  if (f.pop) popEl(app, f.pop);
+  lastHadSheet = Boolean(sheet);
   lastRouteKey = key;
+}
+
+// Close the sheet with an exit animation first (slide down, or crossfade for Lista), then navigate.
+function dismiss() {
+  const layer = app.querySelector(".layer");
+  if (!layer || layer.classList.contains("leaving")) return go("#/");
+  if (reduced()) return go("#/");
+  const route = parseRoute();
+  const fade = route.name === "lista" || route.name === "cerca";
+  layer.classList.add("leaving", fade ? "fade" : "down");
+  setTimeout(() => go("#/"), fade ? 190 : 230);
 }
 
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
@@ -853,27 +1136,39 @@ function onClick(event) {
   if (!el || !app.contains(el)) return;
   if (dragMoved) { dragMoved = false; return; }
   const g = el.dataset.go;
-  if (g === "close" || g === "home") return go("#/");
+  if (g === "close" || g === "home") return dismiss();
   if (g === "menu") return openMenu();
   if (g === "unlock") return openUnlock();
   if (g === "demo") return chooseDemo();
-  if (["lista", "cerca", "media", "umore", "novita", "migliora", "fonti"].includes(g)) return go("#/" + g);
+  if (g === "lista" && el.closest(".tabbar")) fx.forceMode = "fade";
+  if (["lista", "cerca", "media", "umore", "novita", "migliora", "fonti", "modifica"].includes(g)) return go("#/" + g);
+  if (g.startsWith("homeon:")) {
+    const k = g.slice(7); const on = readHome();
+    if (on.includes(k)) writeHome(on.filter((x) => x !== k));
+    else if (on.length < HOME_MAX) writeHome(on.concat(k));
+    return render();
+  }
+  if (g === "homereset") { writeHome(HOME_DEFAULT.slice()); return render(); }
+
   if (g.startsWith("x:")) return go("#/x/" + g.slice(2));
   if (g.startsWith("m:")) return go("#/m/" + g.slice(2));
   if (g.startsWith("cat:")) return go("#/lista/" + g.slice(4));
   if (g.startsWith("giorno:")) return go("#/giorno/" + g.slice(7));
-  if (g.startsWith("range:")) { state.range = Number(g.slice(6)); localStorage.setItem(RANGE_KEY, String(state.range)); return render(); }
+  if (g.startsWith("range:")) { state.range = Number(g.slice(6)); localStorage.setItem(RANGE_KEY, String(state.range)); fx.charts = true; return render(); }
   if (g.startsWith("supp:")) {
     const ctx = context(); const map = readLocal("supp"); const id = g.slice(5);
-    const day = map[ctx.today] || {}; day[id] = !day[id]; map[ctx.today] = day; writeLocal("supp", map); return render();
+    const day = map[ctx.today] || {}; day[id] = !day[id]; map[ctx.today] = day; writeLocal("supp", map); if (day[id]) fx.pop = g; return render();
   }
   if (g.startsWith("todo:")) {
     const k = decodeURIComponent(g.slice(5)); const map = readLocal("todo");
-    if (map[k]) delete map[k]; else map[k] = true; writeLocal("todo", map); return render();
+    if (map[k]) delete map[k]; else { map[k] = true; fx.pop = g; } writeLocal("todo", map); return render();
   }
   if (g.startsWith("mood:")) {
     const ctx = context(); const map = readLocal("mood"); const cur = map[ctx.today] || {};
-    cur.v = Number(g.slice(5)); map[ctx.today] = cur; writeLocal("mood", map); return render();
+    const v = Number(g.slice(5));
+    if (cur.v === v) delete cur.v; else { cur.v = v; fx.pop = g; }
+    if (cur.v == null && !cur.n) delete map[ctx.today]; else map[ctx.today] = cur;
+    writeLocal("mood", map); return render();
   }
 }
 
@@ -914,6 +1209,7 @@ function chooseDemo() {
   if (!state.demo) { state.error = "Non riesco a caricare i dati di esempio."; render(); return; }
   state.dataset = state.demo; state.mode = "demo"; state.error = "";
   localStorage.setItem(MODE_KEY, "demo");
+  fx.intro = true;
   go("#/");
 }
 async function decryptPayload(key, payload) {
@@ -968,7 +1264,7 @@ function onMenuClick(event) {
   else if (act === "mine") {
     if (state.mode === "mine") return;
     const raw = localStorage.getItem(KEY_KEY);
-    if (raw && state.enc) openMineFromRaw(raw).then(render).catch(openUnlock); else openUnlock();
+    if (raw && state.enc) openMineFromRaw(raw).then(() => { fx.intro = true; render(); }).catch(openUnlock); else openUnlock();
   } else if (act === "fonti") go("#/fonti");
   else if (act === "share") share();
   else if (act === "forget") forgetKey();
@@ -1034,12 +1330,15 @@ async function boot() {
     try {
       await openMine(document.getElementById("pw").value, document.getElementById("remember").checked);
       document.getElementById("pw").value = "";
-      document.getElementById("unlock").close();
-      render();
+      const dlg = document.getElementById("unlock");
+      if (!reduced()) { dlg.classList.add("closing"); await new Promise((r) => setTimeout(r, 220)); }
+      dlg.close(); dlg.classList.remove("closing");
+      fx.intro = true; fx.unlock = true;
+      if ((location.hash || "#/") !== "#/") go("#/"); else render();
     } catch { err.textContent = "Frase segreta non riconosciuta."; }
     finally { button.disabled = false; }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && (location.hash || "#/") !== "#/") go("#/"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && (location.hash || "#/") !== "#/") dismiss(); });
   window.addEventListener("hashchange", render);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkVersion(); });
   render();

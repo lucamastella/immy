@@ -2645,7 +2645,7 @@
   "updated_at": "2026-12-05T21:30:00+01:00",
   "life": {
     "schema": "immy.life",
-    "version": 1,
+    "version": 2,
     "generated_at": "2026-12-05T07:30:00+01:00",
     "as_of": "2026-12-05",
     "goals": {
@@ -4285,12 +4285,262 @@
         }
       ]
     },
+    "meetings": {
+      "window": [
+        9,
+        18
+      ],
+      "min_free_block": 30,
+      "from": "2026-11-05",
+      "to": "2026-12-06",
+      "days": {
+        "2026-11-05": {
+          "n": 3,
+          "min": 90,
+          "weekday": true,
+          "free_min": 450,
+          "free_blocks": 3,
+          "longest_free_min": 180
+        },
+        "2026-11-06": {
+          "n": 6,
+          "min": 240,
+          "weekday": true,
+          "free_min": 300,
+          "free_blocks": 4,
+          "longest_free_min": 105
+        },
+        "2026-11-07": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-08": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-09": {
+          "n": 1,
+          "min": 15,
+          "weekday": true,
+          "free_min": 495,
+          "free_blocks": 1,
+          "longest_free_min": 525
+        },
+        "2026-11-10": {
+          "n": 3,
+          "min": 60,
+          "weekday": true,
+          "free_min": 420,
+          "free_blocks": 3,
+          "longest_free_min": 170
+        },
+        "2026-11-11": {
+          "n": 3,
+          "min": 90,
+          "weekday": true,
+          "free_min": 450,
+          "free_blocks": 3,
+          "longest_free_min": 180
+        },
+        "2026-11-12": {
+          "n": 5,
+          "min": 240,
+          "weekday": true,
+          "free_min": 300,
+          "free_blocks": 4,
+          "longest_free_min": 105
+        },
+        "2026-11-13": {
+          "n": 2,
+          "min": 75,
+          "weekday": true,
+          "free_min": 465,
+          "free_blocks": 2,
+          "longest_free_min": 262
+        },
+        "2026-11-14": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-15": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-16": {
+          "n": 3,
+          "min": 135,
+          "weekday": true,
+          "free_min": 405,
+          "free_blocks": 3,
+          "longest_free_min": 165
+        },
+        "2026-11-17": {
+          "n": 4,
+          "min": 135,
+          "weekday": true,
+          "free_min": 345,
+          "free_blocks": 4,
+          "longest_free_min": 116
+        },
+        "2026-11-18": {
+          "n": 4,
+          "min": 135,
+          "weekday": true,
+          "free_min": 345,
+          "free_blocks": 4,
+          "longest_free_min": 116
+        },
+        "2026-11-19": {
+          "n": 1,
+          "min": 60,
+          "weekday": true,
+          "free_min": 480,
+          "free_blocks": 1,
+          "longest_free_min": 510
+        },
+        "2026-11-20": {
+          "n": 4,
+          "min": 180,
+          "weekday": true,
+          "free_min": 330,
+          "free_blocks": 4,
+          "longest_free_min": 112
+        },
+        "2026-11-21": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-22": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-23": {
+          "n": 3,
+          "min": 135,
+          "weekday": true,
+          "free_min": 375,
+          "free_blocks": 3,
+          "longest_free_min": 155
+        },
+        "2026-11-24": {
+          "n": 2,
+          "min": 60,
+          "weekday": true,
+          "free_min": 480,
+          "free_blocks": 2,
+          "longest_free_min": 270
+        },
+        "2026-11-25": {
+          "n": 4,
+          "min": 165,
+          "weekday": true,
+          "free_min": 315,
+          "free_blocks": 4,
+          "longest_free_min": 108
+        },
+        "2026-11-26": {
+          "n": 3,
+          "min": 105,
+          "weekday": true,
+          "free_min": 435,
+          "free_blocks": 3,
+          "longest_free_min": 175
+        },
+        "2026-11-27": {
+          "n": 4,
+          "min": 135,
+          "weekday": true,
+          "free_min": 375,
+          "free_blocks": 4,
+          "longest_free_min": 123
+        },
+        "2026-11-28": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-29": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-11-30": {
+          "n": 3,
+          "min": 90,
+          "weekday": true,
+          "free_min": 390,
+          "free_blocks": 3,
+          "longest_free_min": 160
+        },
+        "2026-12-01": {
+          "n": 6,
+          "min": 255,
+          "weekday": true,
+          "free_min": 255,
+          "free_blocks": 4,
+          "longest_free_min": 93
+        },
+        "2026-12-02": {
+          "n": 1,
+          "min": 15,
+          "weekday": true,
+          "free_min": 495,
+          "free_blocks": 1,
+          "longest_free_min": 525
+        },
+        "2026-12-03": {
+          "n": 3,
+          "min": 60,
+          "weekday": true,
+          "free_min": 420,
+          "free_blocks": 3,
+          "longest_free_min": 170
+        },
+        "2026-12-04": {
+          "n": 4,
+          "min": 150,
+          "weekday": true,
+          "free_min": 390,
+          "free_blocks": 4,
+          "longest_free_min": 127
+        },
+        "2026-12-05": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        },
+        "2026-12-06": {
+          "n": 0,
+          "min": 0,
+          "weekday": false
+        }
+      }
+    },
+    "yoga": {
+      "dates": [
+        "2026-10-26",
+        "2026-11-02",
+        "2026-11-09",
+        "2026-11-16",
+        "2026-11-23",
+        "2026-11-30"
+      ],
+      "upcoming": []
+    },
     "sources": {
       "meals": "Diario di esempio",
       "training": "Diario di esempio",
       "weighins": "Pesate di esempio",
       "agenda": "Calendario di esempio",
-      "todos": "Lista di esempio"
+      "todos": "Lista di esempio",
+      "meetings": "Calendario di esempio",
+      "yoga": "Calendario di esempio"
     }
   }
 }
