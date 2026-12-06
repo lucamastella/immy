@@ -7,6 +7,10 @@ import {
   todosView, trainingFor, weekStart, weeksView, weightSeries, workoutCount,
 } from "./life.js";
 import { ICONS, art, avatar } from "./art.js";
+import {
+  BANDS, PARTS, SLEEP_GOAL_MIN, STAGES, bandOf, durationLabel, nightOf, sleepAdvice, sleepScore, sleepStressLabel, stageInsight,
+  stressDay, stressNight, stressNights, stressOf,
+} from "./sleepx.js";
 import { attachSheetDrag, countUp, drawCharts, popEl, reduced } from "./fx.js";
 import { zipStore } from "./zip.js";
 
@@ -15,7 +19,7 @@ const KEY_KEY = "immy.key";
 const RANGE_KEY = "immy.range";
 const LOCAL = (kind) => `immy.${kind}.${state.mode === "mine" ? "mine" : "demo"}`;
 
-const state = { mode: "demo", dataset: null, demo: null, enc: null, range: 7, sel: null, selFor: "", banner: "", error: "", q: "" };
+const state = { mode: "demo", dataset: null, demo: null, enc: null, range: 7, sel: null, selFor: "", sst: 1, banner: "", error: "", q: "" };
 const app = document.getElementById("app");
 function groupIt(n, d = 0) {
   const neg = n < 0;
@@ -77,6 +81,7 @@ const MODS = {
   recupero: { title: "Recupero", color: "teal", icon: "leaf", art: "leaf", wide: true },
   sonno: { title: "Sonno", color: "purple", icon: "moon", art: "bed", metric: "sleep_duration", chart: "sleep", when: "morning" },
   cuore: { title: "Cuore", color: "red", icon: "heart", art: "heart", metric: "resting_hr", chart: "hr", when: "morning" },
+  stress: { title: "Stress", color: "sky", icon: "wave", art: "gauge" },
   passi: { title: "Passi", color: "orange", icon: "steps", art: "sneaker", metric: "steps", chart: "bars", when: "day" },
   allenamenti: { title: "Allenamenti", color: "orange2", icon: "bolt", art: "dumbbell" },
   alimentazione: { title: "Alimentazione", color: "green", icon: "fork", art: "plate" },
@@ -95,7 +100,7 @@ const MODS = {
 };
 // Home card order. Recupero lives in the face and the status pill, not as a card.
 // Regolarità and Costanza stay inside the Sonno and Allenamenti sheets. Luca changes this order in chat.
-const HOME = ["sonno", "cuore", "alimentazione", "allenamenti", "passi", "agenda", "integratori", "todo", "umore", "peso", "riunioni", "temperatura", "respiro", "ossigeno"];
+const HOME = ["sonno", "cuore", "stress", "alimentazione", "allenamenti", "passi", "agenda", "integratori", "todo", "umore", "peso", "riunioni", "temperatura", "respiro", "ossigeno"];
 const MOD_BY_METRIC = Object.fromEntries(Object.entries(MODS).filter(([, m]) => m.metric).map(([k, m]) => [m.metric, k]));
 const MORNING = new Set(["sleep_duration", "sleep_efficiency", "sleep_deep", "sleep_rem", "sleep_light", "sleep_awake", "resting_hr", "hrv_ms", "spo2_pct", "spo2_low_pct", "breathing_rate", "skin_temp_delta", "weight_kg"]);
 const CATS = [
@@ -107,6 +112,7 @@ const CATS = [
   { id: "umore", title: "Umore", color: "amber", art: "smile", mods: ["umore"] },
   { id: "sonno", title: "Sonno", color: "purple", art: "bed", mods: ["regolarita"], metrics: ["sleep_duration", "sleep_efficiency", "sleep_deep", "sleep_rem", "sleep_awake"] },
   { id: "cuore", title: "Cuore", color: "red", art: "heart", metrics: ["resting_hr", "hrv_ms", "hr_avg", "hr_min", "hr_max"] },
+  { id: "stress", title: "Stress", color: "sky", art: "gauge", mods: ["stress"] },
   { id: "allenamenti", title: "Allenamenti", color: "orange2", art: "dumbbell", mods: ["allenamenti", "costanza"], metrics: ["exercise_min", "exercise_count"] },
   { id: "movimento", title: "Movimento", color: "orange", art: "sneaker", metrics: ["steps", "distance_m", "floors", "active_zone_minutes", "active_calories", "total_calories", "sedentary_min"] },
   { id: "riunioni", title: "Carico riunioni", color: "blue2", art: "meet", mods: ["riunioni"] },
@@ -192,6 +198,13 @@ function cardData(key, ctx) {
     const date = refDate("sleep_duration", ctx);
     const r = regularity(ctx.ds, date);
     return { big: `<b>${r.score == null ? "—" : r.score}</b><small>/100</small>`, ring: r.score, line: avgLine(r.score == null ? "servono almeno 4 notti" : `${r.label} · ${r.n} notti`, r.score == null ? "none" : r.score >= 65 ? "in" : "downb"), when: dayWord(date, ctx) };
+  }
+  if (key === "stress") {
+    const date = refDate("sleep_duration", ctx);
+    const n = stressNight(ctx.ds, date);
+    if (!n || n.avg == null) return { big: `<b>—</b>`, line: avgLine(stressOf(ctx.ds) ? "nessuna stima per stanotte" : "dati in arrivo", "none"), when: dayWord(date, ctx) };
+    const l = sleepStressLabel(n.avg);
+    return { big: `<b>${n.avg}</b><small>/100</small>`, line: avgLine(`${l.label} nel sonno · stima`, l.tone === "ok" ? "in" : "downb"), when: dayWord(date, ctx), date };
   }
   if (key === "umore") {
     const map = readLocal("mood"); const e = map[ctx.today];
@@ -433,7 +446,7 @@ function chartSleep(dates, ctx) {
     }
   });
   return svgWrap(f.grid + body + selMark(f, dates, state.sel) + f.xl, dates) +
-    `<div class="legend"><span><i class="s-deep"></i>Profondo</span><span><i class="s-core"></i>Core</span><span><i class="s-rem"></i>REM</span><span><i class="s-awake"></i>Sveglio</span></div>`;
+    `<div class="legend"><span><i class="s-deep"></i>Profondo</span><span><i class="s-core"></i>Leggero</span><span><i class="s-rem"></i>REM</span><span><i class="s-awake"></i>Sveglio</span></div>`;
 }
 function chartRange(dates, rows, opts) {
   const known = rows.filter(Boolean);
@@ -529,7 +542,7 @@ function sheetMetric(metricId, ctx, key) {
   if (chartType === "sleep") {
     const st = (day.sleep && day.sleep.stages) || {};
     valueLine = `<b>${esc(dur(v))}</b>`;
-    breakdown = day.sleep ? `Profondo ${dur(st.deep_min)} · Core ${dur(st.light_min)} · REM ${dur(st.rem_min)} · Sveglio ${dur(st.awake_min)}` : "";
+    breakdown = day.sleep ? `Profondo ${dur(st.deep_min)} · Leggero ${dur(st.light_min)} · REM ${dur(st.rem_min)} · Sveglio ${dur(st.awake_min)}` : "";
     if (day.sleep && day.sleep.start) breakdown += `<br>A letto ${hm(day.sleep.start)} → ${hm(day.sleep.end)}`;
     chartHtml = chartSleep(dates, ctx); field = "sleep";
   } else if (chartType === "hr") {
@@ -556,7 +569,8 @@ function sheetMetric(metricId, ctx, key) {
   }
   const color = mod.color;
   const heroData = key ? null : { big: bigMetric(metricId, valueOf(ctx.map.get(def), metricId)), line: avgLine((() => { const c = compare(ctx, metricId, def); return c.base ? `media ${fmtMetric(metricId, c.base.median)}` : "media in arrivo"; })(), compare(ctx, metricId, def).tone), when: dayWord(def, ctx) };
-  const body = `${sheetHero(key || "_", ctx, { mod, data: heroData || undefined })}
+  const top = key === "sonno" ? sleepTop(ctx, date, def) : sheetHero(key || "_", ctx, { mod, data: heroData || undefined });
+  const body = `${top}
     <div class="c-${color}">${trendCard("Andamento", date, valueLine, breakdown, srcOf(ctx, date, field), chartHtml)}</div>
     ${exploreLink(date, color)}
     ${key === "sonno" ? regLink(ctx) : ""}
@@ -567,6 +581,172 @@ function sheetMetric(metricId, ctx, key) {
 function regLink(ctx) {
   const r = regularity(ctx.ds, refDate("sleep_duration", ctx));
   return `<button type="button" class="explore c-purple" data-go="x:regolarita"><span>Regolarità del sonno${r.score != null ? ` · <b>${r.score}</b>/100, ${esc(r.label.toLowerCase())}` : ""}</span>${ICONS.chev}</button>`;
+}
+// ---------------------------------------------------------------- deep sleep and stress (v3.2)
+function dateStrip(ctx, date, def, has) {
+  const win = dayRange(def, 7);
+  const days = win.includes(date) ? win : dayRange(date, 7);
+  return `<div class="dstrip">${days.map((d) => `<button type="button" class="${d === date ? "on" : ""}${has && !has(d) ? " off" : ""}" data-go="sel:${d}"><small>${esc(initial(d))}</small><b>${Number(d.slice(8))}</b></button>`).join("")}</div>`;
+}
+function hmm(min) {
+  if (min == null) return "—";
+  const m = Math.round(min); const h = Math.floor(m / 60); const r = m % 60;
+  return h ? `${h} h${r ? " " + String(r).padStart(2, "0") : ""}` : `${r} min`;
+}
+// Half-circle gauge. The value arc draws in (same keyframes as the recovery ring); the number counts up.
+function gauge(value, color, track) {
+  const v = value == null ? 0 : Math.max(0, Math.min(100, value));
+  const arc = "M24 128 A106 106 0 0 1 236 128";
+  const tr = track
+    ? track.map((b) => `<path d="${arc}" pathLength="100" fill="none" stroke="${b.color}" stroke-opacity=".38" stroke-width="16" stroke-dasharray="${Math.min(100, b.hi) - b.lo - 0.8} 100" stroke-dashoffset="${-b.lo}"/>`).join("")
+    : `<path d="${arc}" pathLength="100" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="16" stroke-linecap="round"/>`;
+  return `<svg class="ring gauge" viewBox="0 0 260 140" aria-hidden="true" style="color:${color}">${tr}
+    <path d="${arc}" pathLength="100" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" class="arc" style="--c:100" stroke-dasharray="${v.toFixed(1)} 100"/>
+    ${track && value != null ? (() => { const t = Math.PI * (1 - v / 100); return `<circle cx="${(130 + 106 * Math.cos(t)).toFixed(1)}" cy="${(128 - 106 * Math.sin(t)).toFixed(1)}" r="11" fill="#fff" stroke="currentColor" stroke-width="5" class="gdot"/>`; })() : ""}
+    <text x="130" y="112" text-anchor="middle" font-size="58" font-weight="800" fill="#0b0b0f">${value == null ? "—" : Math.round(value)}</text></svg>`;
+}
+function hypnogram(n) {
+  const HW = 340, HH = 168, L = 62, R = 8, T = 10, RH = 32, BH = 18;
+  const x = (m) => L + (Math.max(0, Math.min(n.inBed, m)) / (n.inBed || 1)) * (HW - L - R);
+  const lv = { awake: 0, rem: 1, light: 2, deep: 3 };
+  const yc = (l) => T + l * RH + RH / 2;
+  const names = ["Sveglio", "REM", "Leggero", "Profondo"];
+  let grid = names.map((t, i) => `<line x1="${L}" x2="${HW - R}" y1="${yc(i).toFixed(1)}" y2="${yc(i).toFixed(1)}" class="gl"/><text x="0" y="${(yc(i) + 4).toFixed(1)}" class="yl hl">${t}</text>`).join("");
+  const st = new Date(n.start); const startMin = st.getHours() * 60 + st.getMinutes();
+  for (let m = (120 - (startMin % 120)) % 120; m < n.inBed; m += 120) {
+    if (x(m) - L < 40 || HW - R - x(m) < 40) continue;
+    const hh = Math.round(((startMin + m) / 60) % 24);
+    grid += `<text x="${x(m).toFixed(1)}" y="${HH - 4}" class="xl" text-anchor="middle">${String(hh).padStart(2, "0")}:00</text>`;
+  }
+  grid += `<text x="${L}" y="${HH - 4}" class="xl" text-anchor="start">${esc(hm(n.start))}</text><text x="${HW - R}" y="${HH - 4}" class="xl" text-anchor="end">${esc(hm(n.end))}</text>`;
+  let rects = ""; let d = ""; let prevY = null;
+  const cls = { awake: "s-awake", rem: "s-rem", light: "s-core", deep: "s-deep" };
+  n.segs.forEach((g) => {
+    const y = yc(lv[g.stage]); const x0 = x(g.s); const x1 = Math.max(x0 + 1.2, x(g.e));
+    rects += `<rect x="${x0.toFixed(1)}" y="${(y - BH / 2).toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${BH}" rx="3" class="${cls[g.stage]}"/>`;
+    d += prevY == null ? `M${x0.toFixed(1)} ${y.toFixed(1)} ` : `L${x0.toFixed(1)} ${prevY.toFixed(1)} L${x0.toFixed(1)} ${y.toFixed(1)} `;
+    d += `L${x1.toFixed(1)} ${y.toFixed(1)} `; prevY = y;
+  });
+  return `<svg class="chart hyp" viewBox="0 0 ${HW} ${HH}" role="img" aria-label="Ipnogramma: fasi del sonno nella notte">${grid}${rects}<path d="${d}" class="lline hline"/></svg>`;
+}
+function stageBars(n) {
+  const SC = 60;
+  return `<div class="stgs">${STAGES.map((s, i) => {
+    const p = n.pct[s.id]; const min = n.stages[s.key];
+    const ok = p == null ? "" : p < s.lo ? "lo" : p > s.hi ? "hi" : "ok";
+    return `<div class="stg" style="--i:${i}"><span class="sl"><i class="${s.cls}"></i>${esc(s.label)}</span>
+      <div class="trk"><i class="fill ${s.cls}" style="width:${Math.min(100, ((p || 0) / SC) * 100).toFixed(1)}%"></i><i class="opt" style="left:${((s.lo / SC) * 100).toFixed(1)}%;width:${(((s.hi - s.lo) / SC) * 100).toFixed(1)}%"></i></div>
+      <span class="sv ${ok}"><b>${p == null ? "—" : p + "%"}</b><small>${esc(hmm(min))}</small></span></div>`;
+  }).join("")}<p class="muted small stgnote">Il riquadro tratteggiato è l'intervallo tipico per un adulto, in % del tempo a letto.</p></div>`;
+}
+function vitalTile(ctx, date, id, label, unit, fmt) {
+  const c = compare(ctx, id, date);
+  const dot = c.value == null || c.tone === "none" ? "na" : c.tone === "in" || c.tone.endsWith("g") || c.tone.endsWith("n") ? "ok" : "warn";
+  return `<div class="vit"><i class="vd ${dot}"></i><b>${c.value == null ? "—" : esc(fmt(c.value))}</b><small>${esc(unit)}</small><span>${esc(label)}</span></div>`;
+}
+function stressBar(label, v) {
+  const l = sleepStressLabel(v);
+  return `<div class="sbar"><span class="sl">${esc(label)}</span><div class="trk"><i class="fill ${l.tone}" style="width:${v == null ? 0 : Math.max(3, v)}%"></i></div><span class="sv"><b>${v == null ? "—" : v}</b><small class="${l.tone}">${esc(l.label)}</small></span></div>`;
+}
+function sleepStressPanel(ctx, date) {
+  const one = stressNight(ctx.ds, date); const seven = stressNights(ctx.ds, date, 7);
+  const src = state.sst === 7 ? seven : one;
+  const body = !stressOf(ctx.ds) ? `<p class="muted">La stima dello stress arriva con il prossimo aggiornamento.</p>`
+    : `<div class="sbars">${stressBar("Prima di dormire", src && src.pre)}${stressBar("Durante il sonno", src && src.avg)}</div>
+      <p class="muted small">${state.sst === 7 ? `Media di ${seven ? seven.n : 0} notti. ` : ""}Stress stimato (da battito e HRV), 0–100. Più alto nel sonno vuol dire una notte meno riposante, per esempio dopo una cena tardi o pesante.</p>`;
+  return `<section class="panel c-sky"><div class="ph stack"><h3>Stress nel sonno</h3><div class="seg"><button type="button" class="${state.sst === 1 ? "on" : ""}" data-go="sst:1">Ultima notte</button><button type="button" class="${state.sst === 7 ? "on" : ""}" data-go="sst:7">Ultime 7 notti</button></div></div>${body}
+    <button type="button" class="explore c-sky inpanel" data-go="x:stress"><span>Stress durante il giorno</span>${ICONS.chev}</button></section>`;
+}
+function sleepTop(ctx, date, def) {
+  const has = (d) => Boolean(nightOf(ctx.map.get(d) || null));
+  const strip = dateStrip(ctx, date, def, has);
+  const n = nightOf(ctx.map.get(date) || null);
+  if (!n) return `<div class="sleeptop c-purple">${strip}<section class="panel"><p class="muted">Nessuna sessione di sonno per ${esc(fullDate(date).toLowerCase())}.</p></section></div>`;
+  const sc = sleepScore(n, SLEEP_GOAL_MIN);
+  const sn = stressNight(ctx.ds, date);
+  const adv = sleepAdvice(n, sc, sn && sn.avg, SLEEP_GOAL_MIN);
+  return `<div class="sleeptop c-purple">${strip}
+    <section class="gwrap">${gauge(sc.score, "var(--purple)")}
+      <div class="gends"><span><b>${esc(hm(n.start))}</b>a letto</span><em>${esc(sc.label)}</em><span><b>${esc(hm(n.end))}</b>sveglia</span></div></section>
+    <div class="adv"><h3>${esc(adv.title)}</h3><p>${esc(adv.text)}</p></div>
+    <section class="panel tri">
+      <div><span>Tempo addormentato</span><b>${esc(hmm(n.asleep))}</b><small>obiettivo ${esc(hmm(SLEEP_GOAL_MIN))} · ${esc(durationLabel(n.asleep))}</small></div>
+      <div><span>Tempo a letto</span><b>${esc(hmm(n.inBed))}</b><small>${n.wakeUps} ${n.wakeUps === 1 ? "risveglio" : "risvegli"}</small></div>
+      <div><span>Efficienza</span><b>${n.eff == null ? "—" : n.eff + "%"}</b><small>addormentato / a letto</small></div>
+    </section>
+    <section class="panel"><h3>Dettagli sonno</h3>
+      ${n.segs.length ? hypnogram(n) : `<p class="muted">Per questa notte il dispositivo non ha registrato le fasi.</p>`}
+      ${n.hasStages ? stageBars(n) : ""}
+      <p class="insight sm">${esc(stageInsight(n))}</p></section>
+    <section class="panel"><h3>Parametri della notte</h3><div class="vits">
+      ${vitalTile(ctx, date, "hr_min", "Battito min", "bpm", (v) => int(v))}
+      ${vitalTile(ctx, date, "spo2_pct", "SpO₂", "%", (v) => dec(v, 0))}
+      ${vitalTile(ctx, date, "hrv_ms", "HRV", "ms", (v) => dec(v, 0))}
+      ${vitalTile(ctx, date, "breathing_rate", "Respiro", "resp/min", (v) => dec(v, 1))}
+      ${vitalTile(ctx, date, "skin_temp_delta", "Temp.", "°C", (v) => (Math.abs(v) < 0.05 ? "0,0" : `${v > 0 ? "+" : ""}${dec(v, 1)}`))}
+    </div><p class="muted small">Pallino verde: nella tua media dei 30 giorni. Arancio: fuori media. Grigio: poca storia.</p></section>
+    ${sleepStressPanel(ctx, date)}
+    <p class="muted small">Punteggio Immy, non quello del dispositivo: durata 40 punti, efficienza 20, sonno profondo 15, REM 15, pochi risvegli 10. 85+ ottimo, 70–84 buono, 55–69 discreto.</p></div>`;
+}
+function chartStressDay(sd) {
+  const CW = 340, CH = 150, L = 4, R = 30, T = 8, B = 22;
+  const sw = (CW - L - R) / 48; const bw = Math.max(2, sw * 0.7);
+  const y = (v) => T + (1 - v / 100) * (CH - T - B);
+  let body = `<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#ff8a00" stroke-width="2.2" stroke-opacity=".55"/></pattern></defs>`;
+  body += [30, 60, 80].map((t) => `<line x1="${L}" x2="${CW - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="gl"/><text x="${CW - R + 5}" y="${(y(t) + 3.5).toFixed(1)}" class="yl">${t}</text>`).join("");
+  sd.slots.forEach((s) => {
+    const x = L + sw * s.i + (sw - bw) / 2;
+    if (s.f === "e" || s.f === "m") body += `<rect x="${(L + sw * s.i).toFixed(1)}" y="${T}" width="${sw.toFixed(1)}" height="${CH - T - B}" fill="url(#hatch)" class="hatch"/>`;
+    if (s.f === "s") body += `<rect x="${(L + sw * s.i).toFixed(1)}" y="${CH - B + 2}" width="${sw.toFixed(1)}" height="3" fill="var(--purple)" opacity=".55"/>`;
+    if (s.v == null) return;
+    const v = Math.max(4, s.v);
+    body += `<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(CH - B - y(v)).toFixed(1)}" rx="1.6" class="bar" style="fill:${bandOf(s.v).color}"/>`;
+  });
+  body += [0, 8, 16, 24].map((h) => `<text x="${(L + sw * h * 2).toFixed(1)}" y="${CH - 5}" class="xl" text-anchor="${h === 0 ? "start" : h === 24 ? "end" : "middle"}">${String(h).padStart(2, "0")}</text>`).join("");
+  return `<svg class="chart sday" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="Stress stimato a mezz'ore nella giornata">${body}</svg>
+    <div class="legend">${BANDS.slice().reverse().map((b) => `<span><i style="background:${b.color}"></i>${b.label}</span>`).join("")}<span><i class="hatchk"></i>Allenamento o camminata</span><span><i style="background:var(--purple);opacity:.55;height:4px"></i>Sonno</span></div>`;
+}
+function sheetStress(ctx) {
+  const s = stressOf(ctx.ds);
+  if (!s) return sheetFrame("Stress", `<p class="muted">La stima dello stress arriva con il prossimo aggiornamento dei dati.</p>`);
+  const def = ctx.today in (s.days || {}) ? ctx.today : Object.keys(s.days || {}).sort().at(-1) || ctx.today;
+  ensureSel(def, "stress");
+  const date = state.sel;
+  const sd = stressDay(ctx.ds, date);
+  const strip = dateStrip(ctx, date, def, (d) => Boolean(s.days && s.days[d]));
+  const dates = windowDates(ctx, date);
+  const nightVals = dates.map((d) => { const n = s.nights && s.nights[d]; return n && n.avg != null ? n.avg : null; });
+  const sn = stressNight(ctx.ds, date);
+  const trend = trendCard("Stress nel sonno", date, sn && sn.avg != null ? `<b>${sn.avg}</b> ${esc(sleepStressLabel(sn.avg).label.toLowerCase())}` : "<b>—</b>",
+    sn ? `Prima di dormire ${sn.pre == null ? "—" : sn.pre} · battito medio nel sonno ${sn.hr_avg == null ? "—" : dec(sn.hr_avg, 0)} BPM${sn.rmssd ? ` · HRV ${dec(sn.rmssd, 0)} ms` : ""}` : "",
+    "Stima Immy da battito e HRV (Google Health)", chartBars(dates, nightVals, { max: 100, fixedTicks: [0, 50, 100], fill: (i) => { const v = nightVals[i]; const t = sleepStressLabel(v).tone; return t === "ok" ? "#7fb2ff" : t === "warn" ? "#ff9f43" : "#f0325a"; }, avg: true }));
+  let top;
+  if (!sd) top = `<section class="panel"><p class="muted">Nessuna stima per ${esc(fullDate(date).toLowerCase())}.</p></section>`;
+  else {
+    const isToday = date === ctx.today && sd.last;
+    const val = isToday ? sd.last.v : sd.avg;
+    const b = bandOf(val);
+    const sentence = val == null ? "Non ci sono abbastanza dati da sveglio per questo giorno."
+      : `${isToday ? `Ultimo valore alle ${sd.last.time}` : "Media da sveglio"}: ${val}. ${b.id === "teso" ? "Battito alto rispetto al tuo riposo, senza movimento: una pausa e qualche respiro lento aiutano." : b.id === "concentrato" ? "Un po' di attivazione: normale nelle ore di lavoro." : "Il corpo era tranquillo."}`;
+    top = `<section class="gwrap">${gauge(val, b ? b.color === "#cfe0ff" ? "#8fb6f5" : b.color : "#9aa3b5", BANDS)}
+        <div class="gends"><span><b>0</b></span><em>${esc(b ? b.label : "—")}</em><span><b>100</b></span></div></section>
+      <div class="adv"><p>${esc(sentence)}</p></div>
+      <section class="panel tri two">
+        <div><span>Rilassato</span><b>${esc(hmm(sd.relaxed))}</b><small>sotto 60</small></div>
+        <div><span>Impegnato</span><b>${esc(hmm(sd.busy))}</b><small>60 e oltre</small></div></section>
+      <section class="panel"><h3>Stress durante il giorno</h3>${chartStressDay(sd)}
+        <ul class="kv bands">${sd.bands.slice().reverse().map((x) => `<li><span><i style="background:${x.color}"></i>${esc(x.label)} <small>${x.lo}–${Math.min(100, x.hi - 1)}</small></span><b>${x.pct}% · ${esc(hmm(x.min))}</b></li>`).join("")}</ul>
+        ${sd.exerciseMin || sd.moveMin ? `<p class="muted small">Esclusi: ${sd.exerciseMin ? `${hmm(sd.exerciseMin)} di allenamento (più la mezz'ora dopo)` : ""}${sd.exerciseMin && sd.moveMin ? " e " : ""}${sd.moveMin ? `${hmm(sd.moveMin)} di camminata` : ""}.</p>` : ""}</section>
+      <div class="ptiles">${sd.parts.map((p) => `<div class="pt"><span>${esc(p.label)}</span><b style="color:${p.avg == null ? "var(--ink3)" : bandOf(p.avg).id === "sereno" ? "#5f8fe0" : bandOf(p.avg).color}">${p.avg == null ? "—" : p.avg}</b><small>${esc(p.avg == null ? "nessun dato" : bandOf(p.avg).label)} · ${String(p.from).padStart(2, "0")}–${p.to}</small></div>`).join("")}</div>`;
+  }
+  const f = s.formula || {};
+  const body = `<div class="sleeptop c-sky">${strip}${top}</div>
+    <div class="c-sky">${trend}</div>
+    <section class="panel"><h3>Come lo stimiamo</h3>
+      <p class="muted small">${esc(s.label || "Stress stimato (da battito e HRV)")}. Né Fitbit né RingConn passano un valore di stress a Google Health, quindi Immy lo stima ogni mezz'ora, da 0 a 100.</p>
+      <ul class="kv"><li><span>Da sveglio</span><b>${esc(f.sveglio || "")}</b></li><li><span>Nel sonno</span><b>${esc(f.sonno || "")}</b></li><li><span>Basi</span><b>${esc(f.basi || "")}</b></li><li><span>Esclusi</span><b>${esc(f.esclusi || "")}</b></li></ul>
+      <p class="muted small">Fasce: sotto 30 sereno, 30–59 calmo, 60–79 concentrato, 80+ teso. Nel sonno: sotto 30 eccellente, 30–49 buono, 50–69 migliorabile, 70+ alto. L'HRV notturna arriva dal Fitbit (dall'11/11): prima, e nelle notti con poca HRV, conta solo il battito. È una stima, non una diagnosi.</p></section>`;
+  return sheetFrame("Stress", body);
 }
 function dirText(m) {
   return m.dir === "up" ? "più alto del solito è il lato favorevole." : m.dir === "down" ? "più basso del solito è il lato favorevole." : "solo descrizione.";
@@ -785,7 +965,7 @@ function sheetCat(id, ctx) {
   const rows = [...(cat.mods || []).map((k) => modRow(k, ctx)), ...(cat.metrics || []).filter((mid) => metricById(mid) && hasData(ctx, mid)).map((mid) => metricRow(mid, ctx))].join("");
   return sheetFrame(cat.title, `<ul class="mrows">${rows}</ul>`);
 }
-const MOD_ALIAS = { regolarita: ["orari", "sonno regolare", "bedtime"], costanza: ["serie", "streak", "palestra", "yoga"], riunioni: ["call", "meeting", "calendario"], umore: ["mood", "diario"], temperatura: ["pelle", "temp"], sonno: ["regolarità"] };
+const MOD_ALIAS = { regolarita: ["orari", "sonno regolare", "bedtime"], costanza: ["serie", "streak", "palestra", "yoga"], riunioni: ["call", "meeting", "calendario"], umore: ["mood", "diario"], temperatura: ["pelle", "temp"], sonno: ["regolarità", "ipnogramma", "fasi"], stress: ["tensione", "rilassato", "relax"] };
 function searchResults(q, ctx) {
   const s = q.trim().toLowerCase();
   if (!s) return "";
@@ -938,7 +1118,10 @@ function sheetFonti(ctx) {
   return sheetFrame("Fonti e metodo", body);
 }
 function sheetNovita() {
-  return sheetFrame("Novità", `<section class="panel"><h3>Immy 3</h3><ul class="bul">
+  return sheetFrame("Novità", `<section class="panel"><h3>Immy 3.2</h3><ul class="bul">
+    <li>Sonno: punteggio della notte, ipnogramma con le fasi, tempo a letto ed efficienza, parametri notturni e stress nel sonno. Cambi notte dalla striscia dei giorni.</li>
+    <li>Nuova scheda Stress: stima da battito e HRV a mezz'ore, con fasce, ore rilassate e impegnate e media per parte del giorno.</li></ul></section>
+    <section class="panel"><h3>Immy 3</h3><ul class="bul">
     <li>Home: faccina, stato del recupero e tutte le schede, uguali, in due colonne. L'ordine lo decidi tu in chat, non dall'app.</li>
     <li>Tocca «Andamento» per aprire il Recupero. Regolarità del sonno e costanza degli allenamenti stanno dentro Sonno e Allenamenti.</li>
     <li>Umore: un tocco al giorno, solo su questo telefono, con il grafico a 7 e 30 giorni.</li>
@@ -982,6 +1165,7 @@ function sheetFor(route, ctx) {
       if (k === "regolarita") return sheetRegularity(ctx);
       if (k === "riunioni") return sheetMeetings(ctx);
       if (k === "costanza") return sheetConsistency(ctx);
+      if (k === "stress") return sheetStress(ctx);
       if (MODS[k] && MODS[k].metric) return sheetMetric(MODS[k].metric, ctx, k);
       return "";
     }
@@ -1066,6 +1250,8 @@ function onClick(event) {
   if (g.startsWith("m:")) return go("#/m/" + g.slice(2));
   if (g.startsWith("cat:")) return go("#/lista/" + g.slice(4));
   if (g.startsWith("giorno:")) return go("#/giorno/" + g.slice(7));
+  if (g.startsWith("sel:")) { state.sel = g.slice(4); fx.charts = true; return render(); }
+  if (g.startsWith("sst:")) { state.sst = Number(g.slice(4)) === 7 ? 7 : 1; fx.charts = true; return render(); }
   if (g.startsWith("range:")) { state.range = Number(g.slice(6)); localStorage.setItem(RANGE_KEY, String(state.range)); fx.charts = true; return render(); }
   if (g.startsWith("supp:")) {
     const ctx = context(); const map = readLocal("supp"); const id = g.slice(5);

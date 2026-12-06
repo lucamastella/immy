@@ -51,7 +51,7 @@ export function drawCharts(root) {
     svg.classList.add("draw");
   });
   root.querySelectorAll(".ring").forEach((r) => r.classList.add("draw"));
-  root.querySelectorAll(".wk, .reg-bars").forEach((r) => r.classList.add("draw"));
+  root.querySelectorAll(".wk, .reg-bars, .stgs, .sbars").forEach((r) => r.classList.add("draw"));
 }
 
 export function popEl(app, goValue) {

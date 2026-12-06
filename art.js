@@ -149,6 +149,17 @@ const ART = {
       <path d="M26 64 h16 l6 -16 8 30 8 -38 8 30 6 -6 h16" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
       ${shine(42, 40, 10, 6)}`;
   },
+  gauge() {
+    const a = id("g"), b = id("g");
+    return `<defs>${rg(a, [[0, "#ffffff"], [1, "#dfe9ff"]])}${lg(b, [[0, "#9cc3ff"], [1, "#2f6ff0"]], 1, 0)}</defs>
+      ${shadow(60, 104, 42)}
+      <path d="M14 86 A46 46 0 0 1 106 86 Z" fill="url(#${a})"/>
+      <path d="M22 86 A38 38 0 0 1 98 86" stroke="#e3ebfb" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M22 86 A38 38 0 0 1 77 52" stroke="url(#${b})" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M60 86 L80 58" stroke="#1c2a55" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="86" r="8" fill="#1c2a55"/>
+      ${shine(38, 60, 9, 5, 0.6, -35)}`;
+  },
   smile() {
     const a = id("m");
     return `<defs>${rg(a, [[0, "#fff2a8"], [1, "#f5a623"]])}</defs>
