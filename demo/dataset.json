@@ -1,0 +1,2646 @@
+{
+  "days": [
+    {
+      "active_calories": 526,
+      "active_minutes": {
+        "light": 87,
+        "moderate": 20,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 37,
+      "basal_calories": 1664,
+      "body_fat_pct": 17.4,
+      "breathing_rate": 14.6,
+      "complete": true,
+      "date": "2026-10-25",
+      "distance_m": 6220,
+      "exercises": [],
+      "floors": 4,
+      "hr_avg": 66,
+      "hr_max": 92,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 12,
+        "fat_burn": 25,
+        "out_of_range": 780,
+        "peak": 0
+      },
+      "hrv_ms": 43,
+      "resting_hr": 52,
+      "sedentary_min": 529,
+      "skin_temp_delta": -0.12,
+      "sleep": {
+        "duration_min": 424,
+        "efficiency_pct": 91.2,
+        "end": "2026-10-25T07:34:00+01:00",
+        "stages": {
+          "awake_min": 41,
+          "deep_min": 76,
+          "light_min": 255,
+          "rem_min": 93
+        },
+        "start": "2026-10-24T23:49:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.1,
+      "spo2_pct": 96.5,
+      "steps": 8406,
+      "total_calories": 2190,
+      "updated_at": "2026-10-25T21:30:00+01:00",
+      "vo2max": 43.8,
+      "weight_kg": 78.3
+    },
+    {
+      "active_calories": 583,
+      "active_minutes": {
+        "light": 81,
+        "moderate": 19,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 35,
+      "basal_calories": 1672,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.1,
+      "complete": true,
+      "date": "2026-10-26",
+      "distance_m": 7285,
+      "exercises": [
+        {
+          "avg_hr": 118,
+          "calories": 280,
+          "duration_min": 31,
+          "end": "2026-10-26T07:51:00+01:00",
+          "id": "ex-2026-10-26-0720",
+          "max_hr": 142,
+          "name": "Forza",
+          "source": "fitbit",
+          "start": "2026-10-26T07:20:00+01:00",
+          "zone_minutes": 22
+        }
+      ],
+      "floors": 5,
+      "hr_avg": 70,
+      "hr_max": 142,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 24,
+        "out_of_range": 781,
+        "peak": 0
+      },
+      "hrv_ms": 43,
+      "resting_hr": 56,
+      "sedentary_min": 535,
+      "skin_temp_delta": 0.09,
+      "sleep": {
+        "duration_min": 446,
+        "efficiency_pct": 92.5,
+        "end": "2026-10-26T07:21:00+01:00",
+        "stages": {
+          "awake_min": 36,
+          "deep_min": 80,
+          "light_min": 268,
+          "rem_min": 98
+        },
+        "start": "2026-10-25T23:19:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.1,
+      "spo2_pct": 96.5,
+      "steps": 9845,
+      "total_calories": 2255,
+      "updated_at": "2026-10-26T21:30:00+01:00",
+      "vo2max": 43.8,
+      "weight_kg": 78.27
+    },
+    {
+      "active_calories": 650,
+      "active_minutes": {
+        "light": 85,
+        "moderate": 22,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 40,
+      "basal_calories": 1692,
+      "body_fat_pct": 17.4,
+      "breathing_rate": 14.7,
+      "complete": true,
+      "date": "2026-10-27",
+      "distance_m": 8061,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 32,
+          "end": "2026-10-27T07:52:00+01:00",
+          "id": "ex-2026-10-27-0720",
+          "max_hr": 168,
+          "name": "Camminata",
+          "source": "fitbit",
+          "start": "2026-10-27T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 28
+        }
+      ],
+      "floors": 6,
+      "hr_avg": 70,
+      "hr_max": 142,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 13,
+        "fat_burn": 27,
+        "out_of_range": 782,
+        "peak": 0
+      },
+      "hrv_ms": 46,
+      "resting_hr": 56,
+      "sedentary_min": 520,
+      "skin_temp_delta": -0.02,
+      "sleep": {
+        "duration_min": 423,
+        "efficiency_pct": 91.8,
+        "end": "2026-10-27T07:24:00+01:00",
+        "stages": {
+          "awake_min": 38,
+          "deep_min": 76,
+          "light_min": 254,
+          "rem_min": 93
+        },
+        "start": "2026-10-26T23:43:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.4,
+      "spo2_pct": 96.8,
+      "steps": 10893,
+      "total_calories": 2342,
+      "updated_at": "2026-10-27T21:30:00+01:00",
+      "vo2max": 43.8,
+      "weight_kg": 78.24
+    },
+    {
+      "active_calories": 521,
+      "active_minutes": {
+        "light": 72,
+        "moderate": 14,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 27,
+      "basal_calories": 1666,
+      "body_fat_pct": 17.4,
+      "breathing_rate": 14.2,
+      "complete": true,
+      "date": "2026-10-28",
+      "distance_m": 6804,
+      "exercises": [],
+      "floors": 7,
+      "hr_avg": 70,
+      "hr_max": 96,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 9,
+        "fat_burn": 18,
+        "out_of_range": 783,
+        "peak": 0
+      },
+      "hrv_ms": 50,
+      "resting_hr": 56,
+      "sedentary_min": 559,
+      "skin_temp_delta": -0.16,
+      "sleep": {
+        "duration_min": 426,
+        "efficiency_pct": 90.6,
+        "end": "2026-10-28T07:39:00+01:00",
+        "stages": {
+          "awake_min": 44,
+          "deep_min": 77,
+          "light_min": 255,
+          "rem_min": 94
+        },
+        "start": "2026-10-27T23:49:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.8,
+      "spo2_pct": 96.2,
+      "steps": 9195,
+      "total_calories": 2187,
+      "updated_at": "2026-10-28T21:30:00+01:00",
+      "vo2max": 43.8,
+      "weight_kg": 78.23
+    },
+    {
+      "active_calories": 645,
+      "active_minutes": {
+        "light": 92,
+        "moderate": 22,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 41,
+      "basal_calories": 1668,
+      "body_fat_pct": 17.4,
+      "breathing_rate": 14.1,
+      "complete": true,
+      "date": "2026-10-29",
+      "distance_m": 7922,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 34,
+          "end": "2026-10-29T07:54:00+01:00",
+          "id": "ex-2026-10-29-0720",
+          "max_hr": 168,
+          "name": "Corsa",
+          "source": "fitbit",
+          "start": "2026-10-29T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 30
+        }
+      ],
+      "floors": 8,
+      "hr_avg": 67,
+      "hr_max": 142,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 13,
+        "fat_burn": 28,
+        "out_of_range": 784,
+        "peak": 4
+      },
+      "hrv_ms": 49,
+      "resting_hr": 53,
+      "sedentary_min": 517,
+      "skin_temp_delta": 0.12,
+      "sleep": {
+        "duration_min": 443,
+        "efficiency_pct": 91.9,
+        "end": "2026-10-29T07:25:00+01:00",
+        "stages": {
+          "awake_min": 39,
+          "deep_min": 80,
+          "light_min": 266,
+          "rem_min": 97
+        },
+        "start": "2026-10-28T23:23:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.0,
+      "spo2_pct": 96.4,
+      "steps": 10706,
+      "total_calories": 2313,
+      "updated_at": "2026-10-29T21:30:00+01:00",
+      "vo2max": 43.8,
+      "weight_kg": 78.23
+    },
+    {
+      "active_calories": 682,
+      "active_minutes": {
+        "light": 88,
+        "moderate": 24,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 44,
+      "basal_calories": 1660,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 13.9,
+      "complete": true,
+      "date": "2026-10-30",
+      "distance_m": 8332,
+      "exercises": [
+        {
+          "avg_hr": 118,
+          "calories": 280,
+          "duration_min": 35,
+          "end": "2026-10-30T07:55:00+01:00",
+          "id": "ex-2026-10-30-0720",
+          "max_hr": 142,
+          "name": "Forza",
+          "source": "fitbit",
+          "start": "2026-10-30T07:20:00+01:00",
+          "zone_minutes": 22
+        }
+      ],
+      "floors": 9,
+      "hr_avg": 66,
+      "hr_max": 142,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 14,
+        "fat_burn": 30,
+        "out_of_range": 785,
+        "peak": 4
+      },
+      "hrv_ms": 52,
+      "resting_hr": 52,
+      "sedentary_min": 508,
+      "skin_temp_delta": -0.07,
+      "sleep": {
+        "duration_min": 440,
+        "efficiency_pct": 91.1,
+        "end": "2026-10-30T07:25:00+01:00",
+        "stages": {
+          "awake_min": 43,
+          "deep_min": 79,
+          "light_min": 264,
+          "rem_min": 97
+        },
+        "start": "2026-10-29T23:22:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.6,
+      "spo2_pct": 97.0,
+      "steps": 11259,
+      "total_calories": 2342,
+      "updated_at": "2026-10-30T21:30:00+01:00",
+      "vo2max": 43.8,
+      "weight_kg": 78.21
+    },
+    {
+      "active_calories": 367,
+      "active_minutes": {
+        "light": 65,
+        "moderate": 13,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 25,
+      "basal_calories": 1670,
+      "body_fat_pct": 17.4,
+      "breathing_rate": 14.7,
+      "complete": true,
+      "date": "2026-10-31",
+      "distance_m": 4393,
+      "exercises": [],
+      "floors": 10,
+      "hr_avg": 68,
+      "hr_max": 94,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 8,
+        "fat_burn": 17,
+        "out_of_range": 786,
+        "peak": 0
+      },
+      "hrv_ms": 44,
+      "resting_hr": 54,
+      "sedentary_min": 565,
+      "skin_temp_delta": 0.08,
+      "sleep": {
+        "duration_min": 441,
+        "efficiency_pct": 92.1,
+        "end": "2026-10-31T07:29:00+01:00",
+        "stages": {
+          "awake_min": 38,
+          "deep_min": 79,
+          "light_min": 265,
+          "rem_min": 97
+        },
+        "start": "2026-10-30T23:30:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.6,
+      "spo2_pct": 97.0,
+      "steps": 5937,
+      "total_calories": 2037,
+      "updated_at": "2026-10-31T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.2
+    },
+    {
+      "active_calories": 508,
+      "active_minutes": {
+        "light": 52,
+        "moderate": 15,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 28,
+      "basal_calories": 1670,
+      "body_fat_pct": 17.4,
+      "breathing_rate": 14.4,
+      "complete": true,
+      "date": "2026-11-01",
+      "distance_m": 6516,
+      "exercises": [],
+      "floors": 11,
+      "hr_avg": 68,
+      "hr_max": 94,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 9,
+        "fat_burn": 19,
+        "out_of_range": 787,
+        "peak": 0
+      },
+      "hrv_ms": 54,
+      "resting_hr": 54,
+      "sedentary_min": 556,
+      "skin_temp_delta": -0.0,
+      "sleep": {
+        "duration_min": 434,
+        "efficiency_pct": 91.4,
+        "end": "2026-11-01T07:30:00+01:00",
+        "stages": {
+          "awake_min": 41,
+          "deep_min": 78,
+          "light_min": 261,
+          "rem_min": 95
+        },
+        "start": "2026-10-31T23:35:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.0,
+      "spo2_pct": 96.4,
+      "steps": 8806,
+      "total_calories": 2178,
+      "updated_at": "2026-11-01T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.17
+    },
+    {
+      "active_calories": 574,
+      "active_minutes": {
+        "light": 80,
+        "moderate": 18,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 34,
+      "basal_calories": 1678,
+      "body_fat_pct": 17.4,
+      "breathing_rate": 14.5,
+      "complete": true,
+      "date": "2026-11-02",
+      "distance_m": 7215,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 38,
+          "end": "2026-11-02T07:58:00+01:00",
+          "id": "ex-2026-11-02-0720",
+          "max_hr": 168,
+          "name": "Corsa",
+          "source": "fitbit",
+          "start": "2026-11-02T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 34
+        }
+      ],
+      "floors": 12,
+      "hr_avg": 68,
+      "hr_max": 142,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 23,
+        "out_of_range": 788,
+        "peak": 0
+      },
+      "hrv_ms": 46,
+      "resting_hr": 54,
+      "sedentary_min": 538,
+      "skin_temp_delta": 0.06,
+      "sleep": {
+        "duration_min": 435,
+        "efficiency_pct": 92.2,
+        "end": "2026-11-02T07:12:00+01:00",
+        "stages": {
+          "awake_min": 37,
+          "deep_min": 78,
+          "light_min": 261,
+          "rem_min": 96
+        },
+        "start": "2026-11-01T23:20:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.0,
+      "spo2_pct": 96.4,
+      "steps": 9750,
+      "total_calories": 2252,
+      "updated_at": "2026-11-02T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.24
+    },
+    {
+      "active_calories": 478,
+      "active_minutes": {
+        "light": 72,
+        "moderate": 14,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 26,
+      "basal_calories": 1666,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.7,
+      "complete": true,
+      "date": "2026-11-03",
+      "distance_m": 6163,
+      "exercises": [],
+      "floors": 4,
+      "hr_avg": 67,
+      "hr_max": 93,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 8,
+        "fat_burn": 18,
+        "out_of_range": 789,
+        "peak": 0
+      },
+      "hrv_ms": 43,
+      "resting_hr": 53,
+      "sedentary_min": 562,
+      "skin_temp_delta": 0.08,
+      "sleep": {
+        "duration_min": 421,
+        "efficiency_pct": 91.1,
+        "end": "2026-11-03T07:17:00+01:00",
+        "stages": {
+          "awake_min": 41,
+          "deep_min": 76,
+          "light_min": 252,
+          "rem_min": 93
+        },
+        "start": "2026-11-02T23:35:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.7,
+      "spo2_pct": 97.1,
+      "steps": 8329,
+      "total_calories": 2144,
+      "updated_at": "2026-11-03T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.2
+    },
+    {
+      "active_calories": 651,
+      "active_minutes": {
+        "light": 77,
+        "moderate": 24,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 44,
+      "basal_calories": 1662,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.2,
+      "complete": true,
+      "date": "2026-11-04",
+      "distance_m": 7826,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 40,
+          "end": "2026-11-04T08:00:00+01:00",
+          "id": "ex-2026-11-04-0720",
+          "max_hr": 168,
+          "name": "Camminata",
+          "source": "fitbit",
+          "start": "2026-11-04T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 36
+        }
+      ],
+      "floors": 5,
+      "hr_avg": 68,
+      "hr_max": 142,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 14,
+        "fat_burn": 30,
+        "out_of_range": 790,
+        "peak": 4
+      },
+      "hrv_ms": 44,
+      "resting_hr": 54,
+      "sedentary_min": 508,
+      "skin_temp_delta": -0.07,
+      "sleep": {
+        "duration_min": 446,
+        "efficiency_pct": 91.2,
+        "end": "2026-11-04T07:48:00+01:00",
+        "stages": {
+          "awake_min": 43,
+          "deep_min": 80,
+          "light_min": 268,
+          "rem_min": 98
+        },
+        "start": "2026-11-03T23:39:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.0,
+      "spo2_pct": 96.4,
+      "steps": 10576,
+      "total_calories": 2313,
+      "updated_at": "2026-11-04T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.22
+    },
+    {
+      "active_calories": 530,
+      "active_minutes": {
+        "light": 61,
+        "moderate": 18,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 34,
+      "basal_calories": 1697,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 13.7,
+      "complete": true,
+      "date": "2026-11-05",
+      "distance_m": 6488,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 41,
+          "end": "2026-11-05T08:01:00+01:00",
+          "id": "ex-2026-11-05-0720",
+          "max_hr": 168,
+          "name": "Bicicletta",
+          "source": "fitbit",
+          "start": "2026-11-05T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 34
+        }
+      ],
+      "floors": 6,
+      "hr_avg": 67,
+      "hr_max": 142,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 23,
+        "out_of_range": 791,
+        "peak": 0
+      },
+      "hrv_ms": 54,
+      "resting_hr": 53,
+      "sedentary_min": 538,
+      "skin_temp_delta": 0.09,
+      "sleep": {
+        "duration_min": 427,
+        "efficiency_pct": 92.6,
+        "end": "2026-11-05T06:53:00+01:00",
+        "stages": {
+          "awake_min": 34,
+          "deep_min": 77,
+          "light_min": 256,
+          "rem_min": 94
+        },
+        "start": "2026-11-04T23:12:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.3,
+      "spo2_pct": 96.7,
+      "steps": 8768,
+      "total_calories": 2227,
+      "updated_at": "2026-11-05T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.17
+    },
+    {
+      "active_calories": 609,
+      "active_minutes": {
+        "light": 66,
+        "moderate": 22,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 40,
+      "basal_calories": 1687,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.3,
+      "complete": true,
+      "date": "2026-11-06",
+      "distance_m": 7391,
+      "exercises": [],
+      "floors": 7,
+      "hr_avg": 68,
+      "hr_max": 94,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 13,
+        "fat_burn": 27,
+        "out_of_range": 792,
+        "peak": 0
+      },
+      "hrv_ms": 43,
+      "resting_hr": 54,
+      "sedentary_min": 520,
+      "skin_temp_delta": -0.01,
+      "sleep": {
+        "duration_min": 434,
+        "efficiency_pct": 91.6,
+        "end": "2026-11-06T07:04:00+01:00",
+        "stages": {
+          "awake_min": 40,
+          "deep_min": 78,
+          "light_min": 261,
+          "rem_min": 95
+        },
+        "start": "2026-11-05T23:10:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.9,
+      "spo2_pct": 96.3,
+      "steps": 9988,
+      "total_calories": 2296,
+      "updated_at": "2026-11-06T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.15
+    },
+    {
+      "active_calories": 363,
+      "active_minutes": {
+        "light": 44,
+        "moderate": 12,
+        "vigorous": 4
+      },
+      "active_zone_minutes": 23,
+      "basal_calories": 1672,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 13.7,
+      "complete": true,
+      "date": "2026-11-07",
+      "distance_m": 4468,
+      "exercises": [],
+      "floors": 8,
+      "hr_avg": 66,
+      "hr_max": 92,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 7,
+        "fat_burn": 16,
+        "out_of_range": 793,
+        "peak": 0
+      },
+      "hrv_ms": 43,
+      "resting_hr": 52,
+      "sedentary_min": 571,
+      "skin_temp_delta": -0.08,
+      "sleep": {
+        "duration_min": 442,
+        "efficiency_pct": 91.1,
+        "end": "2026-11-07T07:45:00+01:00",
+        "stages": {
+          "awake_min": 43,
+          "deep_min": 80,
+          "light_min": 265,
+          "rem_min": 97
+        },
+        "start": "2026-11-06T23:40:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.6,
+      "spo2_pct": 97.0,
+      "steps": 6038,
+      "total_calories": 2035,
+      "updated_at": "2026-11-07T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.15
+    },
+    {
+      "active_calories": 482,
+      "active_minutes": {
+        "light": 65,
+        "moderate": 14,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 27,
+      "basal_calories": 1685,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.0,
+      "complete": true,
+      "date": "2026-11-08",
+      "distance_m": 6151,
+      "exercises": [],
+      "floors": 9,
+      "hr_avg": 70,
+      "hr_max": 96,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 9,
+        "fat_burn": 18,
+        "out_of_range": 794,
+        "peak": 0
+      },
+      "hrv_ms": 53,
+      "resting_hr": 56,
+      "sedentary_min": 559,
+      "skin_temp_delta": -0.02,
+      "sleep": {
+        "duration_min": 432,
+        "efficiency_pct": 91.3,
+        "end": "2026-11-08T07:41:00+01:00",
+        "stages": {
+          "awake_min": 41,
+          "deep_min": 78,
+          "light_min": 259,
+          "rem_min": 95
+        },
+        "start": "2026-11-07T23:48:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.2,
+      "spo2_pct": 96.6,
+      "steps": 8312,
+      "total_calories": 2167,
+      "updated_at": "2026-11-08T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.11
+    },
+    {
+      "active_calories": 619,
+      "active_minutes": {
+        "light": 78,
+        "moderate": 23,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 43,
+      "basal_calories": 1685,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.5,
+      "complete": true,
+      "date": "2026-11-09",
+      "distance_m": 7363,
+      "exercises": [],
+      "floors": 10,
+      "hr_avg": 66,
+      "hr_max": 92,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 14,
+        "fat_burn": 29,
+        "out_of_range": 795,
+        "peak": 4
+      },
+      "hrv_ms": 51,
+      "resting_hr": 52,
+      "sedentary_min": 511,
+      "skin_temp_delta": -0.01,
+      "sleep": {
+        "duration_min": 444,
+        "efficiency_pct": 92.9,
+        "end": "2026-11-09T07:28:00+01:00",
+        "stages": {
+          "awake_min": 34,
+          "deep_min": 80,
+          "light_min": 266,
+          "rem_min": 98
+        },
+        "start": "2026-11-08T23:30:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.4,
+      "spo2_pct": 96.8,
+      "steps": 9950,
+      "total_calories": 2304,
+      "updated_at": "2026-11-09T21:30:00+01:00",
+      "vo2max": 43.9,
+      "weight_kg": 78.07
+    },
+    {
+      "active_calories": 608,
+      "active_minutes": {
+        "light": 77,
+        "moderate": 20,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 38,
+      "basal_calories": 1687,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.6,
+      "complete": true,
+      "date": "2026-11-10",
+      "distance_m": 7513,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 46,
+          "end": "2026-11-10T08:06:00+01:00",
+          "id": "ex-2026-11-10-0720",
+          "max_hr": 168,
+          "name": "Corsa",
+          "source": "fitbit",
+          "start": "2026-11-10T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 38
+        }
+      ],
+      "floors": 11,
+      "hr_avg": 69,
+      "hr_max": 142,
+      "hr_min": 49,
+      "hr_zones_min": {
+        "cardio": 12,
+        "fat_burn": 26,
+        "out_of_range": 796,
+        "peak": 0
+      },
+      "hrv_ms": 51,
+      "resting_hr": 55,
+      "sedentary_min": 526,
+      "skin_temp_delta": 0.04,
+      "sleep": {
+        "duration_min": 416,
+        "efficiency_pct": 93.7,
+        "end": "2026-11-10T06:40:00+01:00",
+        "stages": {
+          "awake_min": 28,
+          "deep_min": 75,
+          "light_min": 249,
+          "rem_min": 92
+        },
+        "start": "2026-11-09T23:16:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.7,
+      "spo2_pct": 97.1,
+      "steps": 10153,
+      "total_calories": 2295,
+      "updated_at": "2026-11-10T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.11
+    },
+    {
+      "active_calories": 522,
+      "active_minutes": {
+        "light": 58,
+        "moderate": 15,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 29,
+      "basal_calories": 1663,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.4,
+      "complete": true,
+      "date": "2026-11-11",
+      "distance_m": 6681,
+      "exercises": [
+        {
+          "avg_hr": 118,
+          "calories": 280,
+          "duration_min": 47,
+          "end": "2026-11-11T08:07:00+01:00",
+          "id": "ex-2026-11-11-0720",
+          "max_hr": 142,
+          "name": "Forza",
+          "source": "fitbit",
+          "start": "2026-11-11T07:20:00+01:00",
+          "zone_minutes": 22
+        }
+      ],
+      "floors": 12,
+      "hr_avg": 68,
+      "hr_max": 142,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 9,
+        "fat_burn": 20,
+        "out_of_range": 797,
+        "peak": 0
+      },
+      "hrv_ms": 49,
+      "resting_hr": 54,
+      "sedentary_min": 553,
+      "skin_temp_delta": 0.0,
+      "sleep": {
+        "duration_min": 416,
+        "efficiency_pct": 91.4,
+        "end": "2026-11-11T06:47:00+01:00",
+        "stages": {
+          "awake_min": 39,
+          "deep_min": 75,
+          "light_min": 249,
+          "rem_min": 92
+        },
+        "start": "2026-11-10T23:12:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.0,
+      "spo2_pct": 96.4,
+      "steps": 9029,
+      "total_calories": 2185,
+      "updated_at": "2026-11-11T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.1
+    },
+    {
+      "active_calories": 538,
+      "active_minutes": {
+        "light": 59,
+        "moderate": 17,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 31,
+      "basal_calories": 1662,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.5,
+      "complete": true,
+      "date": "2026-11-12",
+      "distance_m": 6813,
+      "exercises": [],
+      "floors": 4,
+      "hr_avg": 70,
+      "hr_max": 96,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 10,
+        "fat_burn": 21,
+        "out_of_range": 798,
+        "peak": 0
+      },
+      "hrv_ms": 54,
+      "resting_hr": 56,
+      "sedentary_min": 547,
+      "skin_temp_delta": -0.14,
+      "sleep": {
+        "duration_min": 426,
+        "efficiency_pct": 92.8,
+        "end": "2026-11-12T07:20:00+01:00",
+        "stages": {
+          "awake_min": 33,
+          "deep_min": 77,
+          "light_min": 255,
+          "rem_min": 94
+        },
+        "start": "2026-11-11T23:41:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.2,
+      "spo2_pct": 96.6,
+      "steps": 9207,
+      "total_calories": 2200,
+      "updated_at": "2026-11-12T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.08
+    },
+    {
+      "active_calories": 682,
+      "active_minutes": {
+        "light": 81,
+        "moderate": 24,
+        "vigorous": 9
+      },
+      "active_zone_minutes": 45,
+      "basal_calories": 1660,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.5,
+      "complete": true,
+      "date": "2026-11-13",
+      "distance_m": 8267,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 49,
+          "end": "2026-11-13T08:09:00+01:00",
+          "id": "ex-2026-11-13-0720",
+          "max_hr": 168,
+          "name": "Bicicletta",
+          "source": "fitbit",
+          "start": "2026-11-13T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 45
+        }
+      ],
+      "floors": 5,
+      "hr_avg": 68,
+      "hr_max": 142,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 15,
+        "fat_burn": 30,
+        "out_of_range": 799,
+        "peak": 4
+      },
+      "hrv_ms": 53,
+      "resting_hr": 54,
+      "sedentary_min": 505,
+      "skin_temp_delta": 0.02,
+      "sleep": {
+        "duration_min": 408,
+        "efficiency_pct": 91.9,
+        "end": "2026-11-13T06:52:00+01:00",
+        "stages": {
+          "awake_min": 36,
+          "deep_min": 73,
+          "light_min": 245,
+          "rem_min": 90
+        },
+        "start": "2026-11-12T23:28:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.8,
+      "spo2_pct": 96.2,
+      "steps": 11171,
+      "total_calories": 2342,
+      "updated_at": "2026-11-13T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.03
+    },
+    {
+      "active_calories": 462,
+      "active_minutes": {
+        "light": 79,
+        "moderate": 18,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 33,
+      "basal_calories": 1676,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.5,
+      "complete": true,
+      "date": "2026-11-14",
+      "distance_m": 5430,
+      "exercises": [],
+      "floors": 6,
+      "hr_avg": 69,
+      "hr_max": 95,
+      "hr_min": 49,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 22,
+        "out_of_range": 800,
+        "peak": 0
+      },
+      "hrv_ms": 44,
+      "resting_hr": 55,
+      "sedentary_min": 541,
+      "skin_temp_delta": -0.06,
+      "sleep": {
+        "duration_min": 456,
+        "efficiency_pct": 94.2,
+        "end": "2026-11-14T07:47:00+01:00",
+        "stages": {
+          "awake_min": 28,
+          "deep_min": 82,
+          "light_min": 274,
+          "rem_min": 100
+        },
+        "start": "2026-11-13T23:43:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.3,
+      "spo2_pct": 96.7,
+      "steps": 7338,
+      "total_calories": 2138,
+      "updated_at": "2026-11-14T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.1
+    },
+    {
+      "active_calories": 491,
+      "active_minutes": {
+        "light": 66,
+        "moderate": 18,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 33,
+      "basal_calories": 1684,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.0,
+      "complete": true,
+      "date": "2026-11-15",
+      "distance_m": 5910,
+      "exercises": [],
+      "floors": 7,
+      "hr_avg": 68,
+      "hr_max": 94,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 22,
+        "out_of_range": 801,
+        "peak": 0
+      },
+      "hrv_ms": 43,
+      "resting_hr": 54,
+      "sedentary_min": 541,
+      "skin_temp_delta": -0.07,
+      "sleep": {
+        "duration_min": 445,
+        "efficiency_pct": 92.9,
+        "end": "2026-11-15T07:26:00+01:00",
+        "stages": {
+          "awake_min": 34,
+          "deep_min": 80,
+          "light_min": 267,
+          "rem_min": 98
+        },
+        "start": "2026-11-14T23:27:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.0,
+      "spo2_pct": 96.4,
+      "steps": 7987,
+      "total_calories": 2175,
+      "updated_at": "2026-11-15T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.02
+    },
+    {
+      "active_calories": 562,
+      "active_minutes": {
+        "light": 64,
+        "moderate": 19,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 36,
+      "basal_calories": 1663,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.7,
+      "complete": true,
+      "date": "2026-11-16",
+      "distance_m": 6882,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 32,
+          "end": "2026-11-16T07:52:00+01:00",
+          "id": "ex-2026-11-16-0720",
+          "max_hr": 168,
+          "name": "Camminata",
+          "source": "fitbit",
+          "start": "2026-11-16T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 28
+        }
+      ],
+      "floors": 8,
+      "hr_avg": 67,
+      "hr_max": 142,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 12,
+        "fat_burn": 24,
+        "out_of_range": 802,
+        "peak": 0
+      },
+      "hrv_ms": 53,
+      "resting_hr": 53,
+      "sedentary_min": 532,
+      "skin_temp_delta": -0.08,
+      "sleep": {
+        "duration_min": 422,
+        "efficiency_pct": 90.6,
+        "end": "2026-11-16T07:14:00+01:00",
+        "stages": {
+          "awake_min": 44,
+          "deep_min": 76,
+          "light_min": 253,
+          "rem_min": 93
+        },
+        "start": "2026-11-15T23:28:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.7,
+      "spo2_pct": 96.1,
+      "steps": 9300,
+      "total_calories": 2225,
+      "updated_at": "2026-11-16T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.03
+    },
+    {
+      "active_calories": 570,
+      "active_minutes": {
+        "light": 63,
+        "moderate": 18,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 33,
+      "basal_calories": 1673,
+      "body_fat_pct": 17.3,
+      "breathing_rate": 14.6,
+      "complete": true,
+      "date": "2026-11-17",
+      "distance_m": 7213,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 33,
+          "end": "2026-11-17T07:53:00+01:00",
+          "id": "ex-2026-11-17-0720",
+          "max_hr": 168,
+          "name": "Bicicletta",
+          "source": "fitbit",
+          "start": "2026-11-17T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 29
+        }
+      ],
+      "floors": 9,
+      "hr_avg": 70,
+      "hr_max": 142,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 22,
+        "out_of_range": 803,
+        "peak": 0
+      },
+      "hrv_ms": 46,
+      "resting_hr": 56,
+      "sedentary_min": 541,
+      "skin_temp_delta": -0.12,
+      "sleep": {
+        "duration_min": 434,
+        "efficiency_pct": 92.9,
+        "end": "2026-11-17T07:08:00+01:00",
+        "stages": {
+          "awake_min": 33,
+          "deep_min": 78,
+          "light_min": 261,
+          "rem_min": 95
+        },
+        "start": "2026-11-16T23:21:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.3,
+      "spo2_pct": 96.7,
+      "steps": 9747,
+      "total_calories": 2243,
+      "updated_at": "2026-11-17T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 77.99
+    },
+    {
+      "active_calories": 602,
+      "active_minutes": {
+        "light": 74,
+        "moderate": 22,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 40,
+      "basal_calories": 1675,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.1,
+      "complete": true,
+      "date": "2026-11-18",
+      "distance_m": 7277,
+      "exercises": [],
+      "floors": 10,
+      "hr_avg": 68,
+      "hr_max": 94,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 13,
+        "fat_burn": 27,
+        "out_of_range": 804,
+        "peak": 0
+      },
+      "hrv_ms": 46,
+      "resting_hr": 54,
+      "sedentary_min": 520,
+      "skin_temp_delta": -0.17,
+      "sleep": {
+        "duration_min": 431,
+        "efficiency_pct": 92.3,
+        "end": "2026-11-18T07:03:00+01:00",
+        "stages": {
+          "awake_min": 36,
+          "deep_min": 78,
+          "light_min": 258,
+          "rem_min": 95
+        },
+        "start": "2026-11-17T23:16:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.0,
+      "spo2_pct": 96.4,
+      "steps": 9834,
+      "total_calories": 2277,
+      "updated_at": "2026-11-18T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 78.03
+    },
+    {
+      "active_calories": 657,
+      "active_minutes": {
+        "light": 67,
+        "moderate": 20,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 38,
+      "basal_calories": 1699,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.4,
+      "complete": true,
+      "date": "2026-11-19",
+      "distance_m": 8320,
+      "exercises": [
+        {
+          "avg_hr": 118,
+          "calories": 280,
+          "duration_min": 35,
+          "end": "2026-11-19T07:55:00+01:00",
+          "id": "ex-2026-11-19-0720",
+          "max_hr": 142,
+          "name": "Forza",
+          "source": "fitbit",
+          "start": "2026-11-19T07:20:00+01:00",
+          "zone_minutes": 22
+        }
+      ],
+      "floors": 11,
+      "hr_avg": 66,
+      "hr_max": 142,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 12,
+        "fat_burn": 26,
+        "out_of_range": 805,
+        "peak": 0
+      },
+      "hrv_ms": 44,
+      "resting_hr": 52,
+      "sedentary_min": 526,
+      "skin_temp_delta": -0.13,
+      "sleep": {
+        "duration_min": 419,
+        "efficiency_pct": 92.3,
+        "end": "2026-11-19T07:04:00+01:00",
+        "stages": {
+          "awake_min": 35,
+          "deep_min": 75,
+          "light_min": 252,
+          "rem_min": 92
+        },
+        "start": "2026-11-18T23:30:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.1,
+      "spo2_pct": 96.5,
+      "steps": 11243,
+      "total_calories": 2356,
+      "updated_at": "2026-11-19T21:30:00+01:00",
+      "vo2max": 44.0,
+      "weight_kg": 77.99
+    },
+    {
+      "active_calories": 640,
+      "active_minutes": {
+        "light": 88,
+        "moderate": 21,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 39,
+      "basal_calories": 1682,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.4,
+      "complete": true,
+      "date": "2026-11-20",
+      "distance_m": 7967,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 36,
+          "end": "2026-11-20T07:56:00+01:00",
+          "id": "ex-2026-11-20-0720",
+          "max_hr": 168,
+          "name": "Camminata",
+          "source": "fitbit",
+          "start": "2026-11-20T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 32
+        }
+      ],
+      "floors": 12,
+      "hr_avg": 70,
+      "hr_max": 142,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 13,
+        "fat_burn": 26,
+        "out_of_range": 806,
+        "peak": 0
+      },
+      "hrv_ms": 50,
+      "resting_hr": 56,
+      "sedentary_min": 523,
+      "skin_temp_delta": 0.16,
+      "sleep": {
+        "duration_min": 432,
+        "efficiency_pct": 91.1,
+        "end": "2026-11-20T07:10:00+01:00",
+        "stages": {
+          "awake_min": 42,
+          "deep_min": 78,
+          "light_min": 259,
+          "rem_min": 95
+        },
+        "start": "2026-11-19T23:16:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.2,
+      "spo2_pct": 96.6,
+      "steps": 10766,
+      "total_calories": 2322,
+      "updated_at": "2026-11-20T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.98
+    },
+    {
+      "active_calories": 381,
+      "active_minutes": {
+        "light": 49,
+        "moderate": 12,
+        "vigorous": 4
+      },
+      "active_zone_minutes": 23,
+      "basal_calories": 1670,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.1,
+      "complete": true,
+      "date": "2026-11-21",
+      "distance_m": 4753,
+      "exercises": [],
+      "floors": 4,
+      "hr_avg": 67,
+      "hr_max": 93,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 7,
+        "fat_burn": 16,
+        "out_of_range": 807,
+        "peak": 0
+      },
+      "hrv_ms": 48,
+      "resting_hr": 53,
+      "sedentary_min": 571,
+      "skin_temp_delta": -0.12,
+      "sleep": {
+        "duration_min": 448,
+        "efficiency_pct": 93.9,
+        "end": "2026-11-21T07:15:00+01:00",
+        "stages": {
+          "awake_min": 29,
+          "deep_min": 81,
+          "light_min": 268,
+          "rem_min": 99
+        },
+        "start": "2026-11-20T23:18:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.9,
+      "spo2_pct": 96.3,
+      "steps": 6423,
+      "total_calories": 2051,
+      "updated_at": "2026-11-21T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.93
+    },
+    {
+      "active_calories": 517,
+      "active_minutes": {
+        "light": 66,
+        "moderate": 17,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 32,
+      "basal_calories": 1688,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.4,
+      "complete": true,
+      "date": "2026-11-22",
+      "distance_m": 6410,
+      "exercises": [],
+      "floors": 5,
+      "hr_avg": 66,
+      "hr_max": 92,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 10,
+        "fat_burn": 22,
+        "out_of_range": 808,
+        "peak": 0
+      },
+      "hrv_ms": 48,
+      "resting_hr": 52,
+      "sedentary_min": 544,
+      "skin_temp_delta": -0.03,
+      "sleep": {
+        "duration_min": 425,
+        "efficiency_pct": 93.8,
+        "end": "2026-11-22T07:22:00+01:00",
+        "stages": {
+          "awake_min": 28,
+          "deep_min": 76,
+          "light_min": 255,
+          "rem_min": 94
+        },
+        "start": "2026-11-21T23:49:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.4,
+      "spo2_pct": 96.8,
+      "steps": 8662,
+      "total_calories": 2205,
+      "updated_at": "2026-11-22T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.92
+    },
+    {
+      "active_calories": 582,
+      "active_minutes": {
+        "light": 67,
+        "moderate": 20,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 37,
+      "basal_calories": 1698,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 14.1,
+      "complete": true,
+      "date": "2026-11-23",
+      "distance_m": 7148,
+      "exercises": [
+        {
+          "avg_hr": 118,
+          "calories": 280,
+          "duration_min": 39,
+          "end": "2026-11-23T07:59:00+01:00",
+          "id": "ex-2026-11-23-0720",
+          "max_hr": 142,
+          "name": "Forza",
+          "source": "fitbit",
+          "start": "2026-11-23T07:20:00+01:00",
+          "zone_minutes": 22
+        }
+      ],
+      "floors": 6,
+      "hr_avg": 66,
+      "hr_max": 142,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 12,
+        "fat_burn": 25,
+        "out_of_range": 809,
+        "peak": 0
+      },
+      "hrv_ms": 45,
+      "resting_hr": 52,
+      "sedentary_min": 529,
+      "skin_temp_delta": 0.03,
+      "sleep": {
+        "duration_min": 425,
+        "efficiency_pct": 92.4,
+        "end": "2026-11-23T07:21:00+01:00",
+        "stages": {
+          "awake_min": 35,
+          "deep_min": 76,
+          "light_min": 255,
+          "rem_min": 94
+        },
+        "start": "2026-11-22T23:41:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.2,
+      "spo2_pct": 96.6,
+      "steps": 9659,
+      "total_calories": 2280,
+      "updated_at": "2026-11-23T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.94
+    },
+    {
+      "active_calories": 506,
+      "active_minutes": {
+        "light": 70,
+        "moderate": 15,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 28,
+      "basal_calories": 1671,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.1,
+      "complete": true,
+      "date": "2026-11-24",
+      "distance_m": 6491,
+      "exercises": [],
+      "floors": 7,
+      "hr_avg": 67,
+      "hr_max": 93,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 9,
+        "fat_burn": 19,
+        "out_of_range": 810,
+        "peak": 0
+      },
+      "hrv_ms": 48,
+      "resting_hr": 53,
+      "sedentary_min": 556,
+      "skin_temp_delta": 0.01,
+      "sleep": {
+        "duration_min": 423,
+        "efficiency_pct": 93.2,
+        "end": "2026-11-24T07:08:00+01:00",
+        "stages": {
+          "awake_min": 31,
+          "deep_min": 76,
+          "light_min": 254,
+          "rem_min": 93
+        },
+        "start": "2026-11-23T23:34:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.6,
+      "spo2_pct": 97.0,
+      "steps": 8771,
+      "total_calories": 2177,
+      "updated_at": "2026-11-24T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.9
+    },
+    {
+      "active_calories": 565,
+      "active_minutes": {
+        "light": 67,
+        "moderate": 20,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 38,
+      "basal_calories": 1663,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.4,
+      "complete": true,
+      "date": "2026-11-25",
+      "distance_m": 6801,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 41,
+          "end": "2026-11-25T08:01:00+01:00",
+          "id": "ex-2026-11-25-0720",
+          "max_hr": 168,
+          "name": "Bicicletta",
+          "source": "fitbit",
+          "start": "2026-11-25T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 37
+        }
+      ],
+      "floors": 8,
+      "hr_avg": 70,
+      "hr_max": 142,
+      "hr_min": 50,
+      "hr_zones_min": {
+        "cardio": 12,
+        "fat_burn": 26,
+        "out_of_range": 811,
+        "peak": 0
+      },
+      "hrv_ms": 44,
+      "resting_hr": 56,
+      "sedentary_min": 526,
+      "skin_temp_delta": -0.14,
+      "sleep": {
+        "duration_min": 441,
+        "efficiency_pct": 92.3,
+        "end": "2026-11-25T07:39:00+01:00",
+        "stages": {
+          "awake_min": 37,
+          "deep_min": 79,
+          "light_min": 265,
+          "rem_min": 97
+        },
+        "start": "2026-11-24T23:41:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.8,
+      "spo2_pct": 96.2,
+      "steps": 9190,
+      "total_calories": 2228,
+      "updated_at": "2026-11-25T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.94
+    },
+    {
+      "active_calories": 670,
+      "active_minutes": {
+        "light": 65,
+        "moderate": 23,
+        "vigorous": 8
+      },
+      "active_zone_minutes": 42,
+      "basal_calories": 1689,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.5,
+      "complete": true,
+      "date": "2026-11-26",
+      "distance_m": 8258,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 42,
+          "end": "2026-11-26T08:02:00+01:00",
+          "id": "ex-2026-11-26-0720",
+          "max_hr": 168,
+          "name": "Corsa",
+          "source": "fitbit",
+          "start": "2026-11-26T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 38
+        }
+      ],
+      "floors": 9,
+      "hr_avg": 68,
+      "hr_max": 142,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 14,
+        "fat_burn": 28,
+        "out_of_range": 812,
+        "peak": 4
+      },
+      "hrv_ms": 51,
+      "resting_hr": 54,
+      "sedentary_min": 514,
+      "skin_temp_delta": 0.03,
+      "sleep": {
+        "duration_min": 425,
+        "efficiency_pct": 93.4,
+        "end": "2026-11-26T06:53:00+01:00",
+        "stages": {
+          "awake_min": 30,
+          "deep_min": 76,
+          "light_min": 255,
+          "rem_min": 94
+        },
+        "start": "2026-11-25T23:18:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.8,
+      "spo2_pct": 96.2,
+      "steps": 11160,
+      "total_calories": 2359,
+      "updated_at": "2026-11-26T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.94
+    },
+    {
+      "active_calories": 554,
+      "active_minutes": {
+        "light": 74,
+        "moderate": 19,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 35,
+      "basal_calories": 1683,
+      "body_fat_pct": 17.2,
+      "breathing_rate": 14.2,
+      "complete": true,
+      "date": "2026-11-27",
+      "distance_m": 6821,
+      "exercises": [],
+      "floors": 10,
+      "hr_avg": 68,
+      "hr_max": 94,
+      "hr_min": 48,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 24,
+        "out_of_range": 813,
+        "peak": 0
+      },
+      "hrv_ms": 47,
+      "resting_hr": 54,
+      "sedentary_min": 535,
+      "skin_temp_delta": 0.13,
+      "sleep": {
+        "duration_min": 445,
+        "efficiency_pct": 91.2,
+        "end": "2026-11-27T07:54:00+01:00",
+        "stages": {
+          "awake_min": 43,
+          "deep_min": 80,
+          "light_min": 267,
+          "rem_min": 98
+        },
+        "start": "2026-11-26T23:46:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.7,
+      "spo2_pct": 97.1,
+      "steps": 9218,
+      "total_calories": 2237,
+      "updated_at": "2026-11-27T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.93
+    },
+    {
+      "active_calories": 372,
+      "active_minutes": {
+        "light": 49,
+        "moderate": 10,
+        "vigorous": 3
+      },
+      "active_zone_minutes": 19,
+      "basal_calories": 1663,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 14.7,
+      "complete": true,
+      "date": "2026-11-28",
+      "distance_m": 4874,
+      "exercises": [],
+      "floors": 11,
+      "hr_avg": 66,
+      "hr_max": 92,
+      "hr_min": 46,
+      "hr_zones_min": {
+        "cardio": 6,
+        "fat_burn": 13,
+        "out_of_range": 814,
+        "peak": 0
+      },
+      "hrv_ms": 47,
+      "resting_hr": 52,
+      "sedentary_min": 583,
+      "skin_temp_delta": -0.07,
+      "sleep": {
+        "duration_min": 430,
+        "efficiency_pct": 91.5,
+        "end": "2026-11-28T07:07:00+01:00",
+        "stages": {
+          "awake_min": 40,
+          "deep_min": 77,
+          "light_min": 258,
+          "rem_min": 95
+        },
+        "start": "2026-11-27T23:17:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.4,
+      "spo2_pct": 96.8,
+      "steps": 6586,
+      "total_calories": 2035,
+      "updated_at": "2026-11-28T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.87
+    },
+    {
+      "active_calories": 508,
+      "active_minutes": {
+        "light": 56,
+        "moderate": 19,
+        "vigorous": 7
+      },
+      "active_zone_minutes": 36,
+      "basal_calories": 1695,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 14.7,
+      "complete": true,
+      "date": "2026-11-29",
+      "distance_m": 5989,
+      "exercises": [],
+      "floors": 12,
+      "hr_avg": 67,
+      "hr_max": 93,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 12,
+        "fat_burn": 24,
+        "out_of_range": 815,
+        "peak": 0
+      },
+      "hrv_ms": 50,
+      "resting_hr": 53,
+      "sedentary_min": 532,
+      "skin_temp_delta": 0.01,
+      "sleep": {
+        "duration_min": 443,
+        "efficiency_pct": 93.3,
+        "end": "2026-11-29T07:38:00+01:00",
+        "stages": {
+          "awake_min": 32,
+          "deep_min": 80,
+          "light_min": 266,
+          "rem_min": 97
+        },
+        "start": "2026-11-28T23:43:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.8,
+      "spo2_pct": 96.2,
+      "steps": 8093,
+      "total_calories": 2203,
+      "updated_at": "2026-11-29T21:30:00+01:00",
+      "vo2max": 44.1,
+      "weight_kg": 77.85
+    },
+    {
+      "active_calories": 267,
+      "active_minutes": {
+        "light": 26,
+        "moderate": 3,
+        "vigorous": 1
+      },
+      "active_zone_minutes": 6,
+      "basal_calories": 1687,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 15.8,
+      "complete": true,
+      "date": "2026-11-30",
+      "distance_m": 3996,
+      "exercises": [],
+      "floors": 4,
+      "hr_avg": 75,
+      "hr_max": 101,
+      "hr_min": 55,
+      "hr_zones_min": {
+        "cardio": 2,
+        "fat_burn": 4,
+        "out_of_range": 816,
+        "peak": 0
+      },
+      "hrv_ms": 33,
+      "resting_hr": 61,
+      "sedentary_min": 662,
+      "skin_temp_delta": 0.28,
+      "sleep": {
+        "duration_min": 338,
+        "efficiency_pct": 86.7,
+        "end": "2026-11-30T05:48:00+01:00",
+        "stages": {
+          "awake_min": 52,
+          "deep_min": 61,
+          "light_min": 203,
+          "rem_min": 74
+        },
+        "start": "2026-11-29T23:18:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.2,
+      "spo2_pct": 95.6,
+      "steps": 5400,
+      "total_calories": 1954,
+      "updated_at": "2026-11-30T21:30:00+01:00",
+      "vo2max": 44.2,
+      "weight_kg": 77.91
+    },
+    {
+      "active_calories": 318,
+      "active_minutes": {
+        "light": 27,
+        "moderate": 6,
+        "vigorous": 2
+      },
+      "active_zone_minutes": 11,
+      "basal_calories": 1663,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 15.4,
+      "complete": true,
+      "date": "2026-12-01",
+      "distance_m": 4514,
+      "exercises": [],
+      "floors": 5,
+      "hr_avg": 74,
+      "hr_max": 100,
+      "hr_min": 54,
+      "hr_zones_min": {
+        "cardio": 3,
+        "fat_burn": 8,
+        "out_of_range": 817,
+        "peak": 0
+      },
+      "hrv_ms": 34,
+      "resting_hr": 60,
+      "sedentary_min": 647,
+      "skin_temp_delta": 0.22,
+      "sleep": {
+        "duration_min": 352,
+        "efficiency_pct": 86.9,
+        "end": "2026-12-01T06:22:00+01:00",
+        "stages": {
+          "awake_min": 53,
+          "deep_min": 63,
+          "light_min": 212,
+          "rem_min": 77
+        },
+        "start": "2026-11-30T23:37:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.4,
+      "spo2_pct": 95.8,
+      "steps": 6100,
+      "total_calories": 1981,
+      "updated_at": "2026-12-01T21:30:00+01:00",
+      "vo2max": 44.2,
+      "weight_kg": 77.84
+    },
+    {
+      "active_calories": 362,
+      "active_minutes": {
+        "light": 47,
+        "moderate": 7,
+        "vigorous": 2
+      },
+      "active_zone_minutes": 14,
+      "basal_calories": 1686,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 15.1,
+      "complete": true,
+      "date": "2026-12-02",
+      "distance_m": 5032,
+      "exercises": [],
+      "floors": 6,
+      "hr_avg": 73,
+      "hr_max": 99,
+      "hr_min": 53,
+      "hr_zones_min": {
+        "cardio": 4,
+        "fat_burn": 10,
+        "out_of_range": 818,
+        "peak": 0
+      },
+      "hrv_ms": 36,
+      "resting_hr": 59,
+      "sedentary_min": 638,
+      "skin_temp_delta": 0.18,
+      "sleep": {
+        "duration_min": 361,
+        "efficiency_pct": 87.6,
+        "end": "2026-12-02T06:39:00+01:00",
+        "stages": {
+          "awake_min": 51,
+          "deep_min": 65,
+          "light_min": 217,
+          "rem_min": 79
+        },
+        "start": "2026-12-01T23:47:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 93.6,
+      "spo2_pct": 96.0,
+      "steps": 6800,
+      "total_calories": 2048,
+      "updated_at": "2026-12-02T21:30:00+01:00",
+      "vo2max": 44.2,
+      "weight_kg": 77.85
+    },
+    {
+      "active_calories": 591,
+      "active_minutes": {
+        "light": 82,
+        "moderate": 18,
+        "vigorous": 6
+      },
+      "active_zone_minutes": 34,
+      "basal_calories": 1690,
+      "body_fat_pct": 17.0,
+      "breathing_rate": 14.2,
+      "complete": true,
+      "date": "2026-12-03",
+      "distance_m": 7489,
+      "exercises": [],
+      "floors": 7,
+      "hr_avg": 69,
+      "hr_max": 95,
+      "hr_min": 49,
+      "hr_zones_min": {
+        "cardio": 11,
+        "fat_burn": 23,
+        "out_of_range": 819,
+        "peak": 0
+      },
+      "hrv_ms": 46,
+      "resting_hr": 55,
+      "sedentary_min": 538,
+      "skin_temp_delta": 0.04,
+      "sleep": {
+        "duration_min": 438,
+        "efficiency_pct": 92.6,
+        "end": "2026-12-03T07:38:00+01:00",
+        "stages": {
+          "awake_min": 35,
+          "deep_min": 79,
+          "light_min": 263,
+          "rem_min": 96
+        },
+        "start": "2026-12-02T23:45:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.4,
+      "spo2_pct": 96.8,
+      "steps": 10120,
+      "total_calories": 2281,
+      "updated_at": "2026-12-03T21:30:00+01:00",
+      "vo2max": 44.2,
+      "weight_kg": 77.82
+    },
+    {
+      "active_calories": 549,
+      "active_minutes": {
+        "light": 47,
+        "moderate": 15,
+        "vigorous": 5
+      },
+      "active_zone_minutes": 29,
+      "basal_calories": 1662,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 14.0,
+      "complete": true,
+      "date": "2026-12-04",
+      "distance_m": 7134,
+      "exercises": [
+        {
+          "avg_hr": 142,
+          "calories": 320,
+          "distance_m": 5200,
+          "duration_min": 30,
+          "end": "2026-12-04T07:50:00+01:00",
+          "id": "ex-2026-12-04-0720",
+          "max_hr": 168,
+          "name": "Corsa",
+          "source": "fitbit",
+          "start": "2026-12-04T07:20:00+01:00",
+          "steps": 4800,
+          "zone_minutes": 26
+        }
+      ],
+      "floors": 8,
+      "hr_avg": 67,
+      "hr_max": 142,
+      "hr_min": 47,
+      "hr_zones_min": {
+        "cardio": 9,
+        "fat_burn": 20,
+        "out_of_range": 780,
+        "peak": 0
+      },
+      "hrv_ms": 49,
+      "resting_hr": 53,
+      "sedentary_min": 553,
+      "skin_temp_delta": 0.02,
+      "sleep": {
+        "duration_min": 446,
+        "efficiency_pct": 91.8,
+        "end": "2026-12-04T07:51:00+01:00",
+        "stages": {
+          "awake_min": 40,
+          "deep_min": 80,
+          "light_min": 268,
+          "rem_min": 98
+        },
+        "start": "2026-12-03T23:45:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.6,
+      "spo2_pct": 97.0,
+      "steps": 9640,
+      "total_calories": 2211,
+      "updated_at": "2026-12-04T21:30:00+01:00",
+      "vo2max": 44.2,
+      "weight_kg": 77.86
+    },
+    {
+      "active_calories": 720,
+      "active_minutes": {
+        "light": 71,
+        "moderate": 25,
+        "vigorous": 9
+      },
+      "active_zone_minutes": 47,
+      "basal_calories": 1692,
+      "body_fat_pct": 17.1,
+      "breathing_rate": 14.1,
+      "complete": true,
+      "date": "2026-12-05",
+      "distance_m": 8762,
+      "exercises": [
+        {
+          "avg_hr": 118,
+          "calories": 280,
+          "duration_min": 46,
+          "end": "2026-12-05T18:56:00+01:00",
+          "id": "ex-2026-12-05-1810",
+          "max_hr": 142,
+          "name": "Forza",
+          "source": "fitbit",
+          "start": "2026-12-05T18:10:00+01:00",
+          "zone_minutes": 22
+        }
+      ],
+      "floors": 9,
+      "hr_avg": 66,
+      "hr_max": 142,
+      "hr_min": 46,
+      "hr_samples": [
+        {
+          "bpm": 64,
+          "t": "2026-12-05T07:00:00+01:00"
+        },
+        {
+          "bpm": 64,
+          "t": "2026-12-05T07:15:00+01:00"
+        },
+        {
+          "bpm": 65,
+          "t": "2026-12-05T07:30:00+01:00"
+        },
+        {
+          "bpm": 65,
+          "t": "2026-12-05T07:45:00+01:00"
+        },
+        {
+          "bpm": 66,
+          "t": "2026-12-05T08:00:00+01:00"
+        },
+        {
+          "bpm": 66,
+          "t": "2026-12-05T08:15:00+01:00"
+        },
+        {
+          "bpm": 67,
+          "t": "2026-12-05T08:30:00+01:00"
+        },
+        {
+          "bpm": 67,
+          "t": "2026-12-05T08:45:00+01:00"
+        },
+        {
+          "bpm": 68,
+          "t": "2026-12-05T09:00:00+01:00"
+        },
+        {
+          "bpm": 68,
+          "t": "2026-12-05T09:15:00+01:00"
+        },
+        {
+          "bpm": 69,
+          "t": "2026-12-05T09:30:00+01:00"
+        },
+        {
+          "bpm": 69,
+          "t": "2026-12-05T09:45:00+01:00"
+        },
+        {
+          "bpm": 69,
+          "t": "2026-12-05T10:00:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T10:15:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T10:30:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T10:45:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T11:00:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T11:15:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T11:30:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T11:45:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T12:00:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T12:15:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T12:30:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T12:45:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T13:00:00+01:00"
+        },
+        {
+          "bpm": 70,
+          "t": "2026-12-05T13:15:00+01:00"
+        },
+        {
+          "bpm": 69,
+          "t": "2026-12-05T13:30:00+01:00"
+        },
+        {
+          "bpm": 69,
+          "t": "2026-12-05T13:45:00+01:00"
+        },
+        {
+          "bpm": 69,
+          "t": "2026-12-05T14:00:00+01:00"
+        },
+        {
+          "bpm": 68,
+          "t": "2026-12-05T14:15:00+01:00"
+        },
+        {
+          "bpm": 68,
+          "t": "2026-12-05T14:30:00+01:00"
+        },
+        {
+          "bpm": 67,
+          "t": "2026-12-05T14:45:00+01:00"
+        },
+        {
+          "bpm": 67,
+          "t": "2026-12-05T15:00:00+01:00"
+        },
+        {
+          "bpm": 66,
+          "t": "2026-12-05T15:15:00+01:00"
+        },
+        {
+          "bpm": 66,
+          "t": "2026-12-05T15:30:00+01:00"
+        },
+        {
+          "bpm": 65,
+          "t": "2026-12-05T15:45:00+01:00"
+        },
+        {
+          "bpm": 64,
+          "t": "2026-12-05T16:00:00+01:00"
+        },
+        {
+          "bpm": 64,
+          "t": "2026-12-05T16:15:00+01:00"
+        },
+        {
+          "bpm": 64,
+          "t": "2026-12-05T16:30:00+01:00"
+        },
+        {
+          "bpm": 64,
+          "t": "2026-12-05T16:45:00+01:00"
+        },
+        {
+          "bpm": 63,
+          "t": "2026-12-05T17:00:00+01:00"
+        },
+        {
+          "bpm": 63,
+          "t": "2026-12-05T17:15:00+01:00"
+        },
+        {
+          "bpm": 62,
+          "t": "2026-12-05T17:30:00+01:00"
+        },
+        {
+          "bpm": 62,
+          "t": "2026-12-05T17:45:00+01:00"
+        },
+        {
+          "bpm": 61,
+          "t": "2026-12-05T18:00:00+01:00"
+        },
+        {
+          "bpm": 126,
+          "t": "2026-12-05T18:15:00+01:00"
+        },
+        {
+          "bpm": 114,
+          "t": "2026-12-05T18:30:00+01:00"
+        },
+        {
+          "bpm": 126,
+          "t": "2026-12-05T18:45:00+01:00"
+        },
+        {
+          "bpm": 59,
+          "t": "2026-12-05T19:00:00+01:00"
+        },
+        {
+          "bpm": 59,
+          "t": "2026-12-05T19:15:00+01:00"
+        },
+        {
+          "bpm": 59,
+          "t": "2026-12-05T19:30:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T19:45:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T20:00:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T20:15:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T20:30:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T20:45:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T21:00:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T21:15:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T21:30:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T21:45:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T22:00:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T22:15:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T22:30:00+01:00"
+        },
+        {
+          "bpm": 58,
+          "t": "2026-12-05T22:45:00+01:00"
+        }
+      ],
+      "hr_zones_min": {
+        "cardio": 15,
+        "fat_burn": 32,
+        "out_of_range": 781,
+        "peak": 4
+      },
+      "hrv_ms": 51,
+      "resting_hr": 52,
+      "sedentary_min": 499,
+      "skin_temp_delta": 0.05,
+      "sleep": {
+        "duration_min": 462,
+        "efficiency_pct": 92.4,
+        "end": "2026-12-05T07:34:00+01:00",
+        "stages": {
+          "awake_min": 38,
+          "deep_min": 83,
+          "light_min": 277,
+          "rem_min": 102
+        },
+        "start": "2026-12-04T23:14:00+01:00"
+      },
+      "source": "google-health",
+      "spo2_low_pct": 94.8,
+      "spo2_pct": 97.2,
+      "steps": 11840,
+      "total_calories": 2412,
+      "updated_at": "2026-12-05T21:30:00+01:00",
+      "vo2max": 44.2,
+      "weight_kg": 77.83
+    }
+  ],
+  "devices": [
+    "Fitbit Air",
+    "RingConn"
+  ],
+  "kind": "demo",
+  "note": "Dati inventati per la Demo. Non sono misure di una persona reale.",
+  "schema": "immy.dataset",
+  "schema_version": 1,
+  "source": "google-health",
+  "timezone": "Europe/Rome",
+  "updated_at": "2026-12-05T21:30:00+01:00"
+}

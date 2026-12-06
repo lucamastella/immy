@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Immy">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>Immy</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app"><p class="boot">Apro Immy…</p></div>
+<dialog id="menu"></dialog>
+<dialog id="unlock">
+  <form id="unlock-form" autocomplete="on">
+    <h2>I tuoi dati</h2>
+    <p>La frase segreta resta su questo telefono. Non viene inviata da nessuna parte.</p>
+    <input type="text" name="username" value="immy" autocomplete="username" hidden>
+    <label for="pw">Frase segreta</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" required>
+    <label class="check"><input id="remember" type="checkbox" checked> Ricorda su questo dispositivo</label>
+    <p id="unlock-err" class="err" role="alert"></p>
+    <div class="row">
+      <button type="button" id="unlock-cancel" class="ghost">Annulla</button>
+      <button type="submit" id="unlock-go">Sblocca</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
