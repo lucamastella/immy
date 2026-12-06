@@ -27,6 +27,13 @@ function groupIt(n, d = 0) {
 const int = (v) => (v == null || !Number.isFinite(Number(v)) ? "—" : groupIt(Number(v), 0));
 const dec = (v, d = 1) => (v == null || !Number.isFinite(Number(v)) ? "—" : groupIt(Number(v), d));
 
+function shortLine(text, n = 28) {
+  const s = String(text || "").trim();
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n);
+  const sp = cut.lastIndexOf(" ");
+  return `${(sp > 12 ? cut.slice(0, sp) : cut).trim()}…`;
+}
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
 }
@@ -76,44 +83,19 @@ const MODS = {
   integratori: { title: "Integratori", color: "violet", icon: "pill", art: "pills" },
   peso: { title: "Peso", color: "dark", icon: "scale", art: "scale" },
   agenda: { title: "Agenda", color: "blue", icon: "cal", art: "calendar", wide: true },
-  todo: { title: "Cose da fare", short: "Da fare", color: "indigo", icon: "todo", art: "checklist", wide: true },
+  todo: { title: "Cose da fare", color: "indigo", icon: "todo", art: "checklist", wide: true },
   respiro: { title: "Frequenza respiratoria", short: "Respiro", color: "teal2", icon: "lungs", art: "lungs", metric: "breathing_rate", chart: "line", when: "morning" },
   ossigeno: { title: "Ossigeno", color: "blue2", icon: "drop", art: "oximeter", metric: "spo2_pct", chart: "spo2", when: "morning" },
   hrv: { title: "Variabilità cardiaca", color: "pink", icon: "wave", art: "wave", metric: "hrv_ms", chart: "line", when: "morning" },
   umore: { title: "Umore", color: "amber", icon: "smile", art: "smile" },
-  riunioni: { title: "Carico riunioni", short: "Riunioni", color: "blue2", icon: "video", art: "meet" },
+  riunioni: { title: "Carico riunioni", color: "blue2", icon: "video", art: "meet" },
   temperatura: { title: "Temperatura cutanea", short: "Temperatura", color: "rose", icon: "thermo", art: "thermo", metric: "skin_temp_delta", chart: "line", when: "morning" },
   regolarita: { title: "Regolarità del sonno", color: "purple", icon: "moon", art: "bed" },
   costanza: { title: "Costanza allenamenti", color: "orange2", icon: "flame", art: "flame" },
 };
-// Home is a calm 8-card grid (Luca, 6/12). Recupero lives in the face and the status pill, not as a card.
-// Regolarità and Costanza stay inside the Sonno and Allenamenti sheets. Everything else is in Lista, or can be added via Modifica.
-const HOME_MAX = 8;
-const HOME_DEFAULT = ["sonno", "cuore", "alimentazione", "allenamenti", "passi", "agenda", "peso", "umore"];
-const HOME_POOL = ["sonno", "cuore", "alimentazione", "allenamenti", "passi", "agenda", "peso", "umore",
-  "integratori", "todo", "riunioni", "temperatura", "respiro", "ossigeno"];
-function readHome() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(LOCAL("home")) || "null");
-    if (Array.isArray(raw)) {
-      const seen = new Set(); const out = [];
-      for (const k of raw) {
-        if (HOME_POOL.includes(k) && !seen.has(k)) { seen.add(k); out.push(k); }
-        if (out.length === HOME_MAX) break;
-      }
-      if (out.length) return out;
-    }
-  } catch { /* ignore a broken value */ }
-  return HOME_DEFAULT.slice();
-}
-function writeHome(keys) {
-  const seen = new Set(); const out = [];
-  for (const k of keys) {
-    if (HOME_POOL.includes(k) && !seen.has(k)) { seen.add(k); out.push(k); }
-    if (out.length === HOME_MAX) break;
-  }
-  localStorage.setItem(LOCAL("home"), JSON.stringify(out));
-}
+// Home card order. Recupero lives in the face and the status pill, not as a card.
+// Regolarità and Costanza stay inside the Sonno and Allenamenti sheets. Luca changes this order in chat.
+const HOME = ["sonno", "cuore", "alimentazione", "allenamenti", "passi", "agenda", "integratori", "todo", "umore", "peso", "riunioni", "temperatura", "respiro", "ossigeno"];
 const MOD_BY_METRIC = Object.fromEntries(Object.entries(MODS).filter(([, m]) => m.metric).map(([k, m]) => [m.metric, k]));
 const MORNING = new Set(["sleep_duration", "sleep_efficiency", "sleep_deep", "sleep_rem", "sleep_light", "sleep_awake", "resting_hr", "hrv_ms", "spo2_pct", "spo2_low_pct", "breathing_rate", "skin_temp_delta", "weight_kg"]);
 const CATS = [
@@ -263,8 +245,8 @@ function cardData(key, ctx) {
   if (key === "integratori") {
     const items = supplementsFor(ctx.ds, readLocal("supp"), ctx.today);
     const done = items.filter((i) => i.done).length;
-    const streak = supplementStreak(ctx.ds, readLocal("supp"), ctx.today);
-    return { big: `<b>${done}</b><small>di ${items.length}</small>`, line: avgLine(`${streak} ${streak === 1 ? "giorno" : "giorni"} di fila`, done === items.length && items.length ? "in" : "none"), when: "oggi" };
+    const names = items.map((s) => (s.name || s.id || "").toLowerCase()).filter(Boolean).join(", ");
+    return { big: items.length ? `<b>${done}</b><small>/${items.length}</small>` : `<b>—</b>`, line: `<div class="avg"><span>${esc(names || "nessun integratore")}</span></div>` };
   }
   if (key === "peso") {
     const ws = weightSeries(ctx.ds);
@@ -291,10 +273,11 @@ function cardData(key, ctx) {
   if (key === "todo") {
     const v = todosView(ctx.ds, readLocal("todo"), ctx.today);
     if (!v) return { big: `<b>—</b>`, line: avgLine("lista non letta", "none"), list: "" };
+    const first = [...v.overdue, ...v.today, ...v.upcoming][0];
     const open = v.overdue.length + v.today.length;
     return {
       big: `<b>${open}</b><small>da fare</small>`,
-      line: avgLine(open ? (v.overdue.length ? `${v.overdue.length} in sospeso` : "per oggi") : "niente in lista", open ? "none" : "in"),
+      line: first ? `<div class="avg"><span>${esc(shortLine(first.text))}</span></div>` : avgLine("niente in lista", "in"),
     };
   }
   return { big: "", line: "" };
@@ -362,10 +345,8 @@ function viewHome(ctx) {
       <button type="button" class="primary" data-go="unlock">Sblocca</button>
       <button type="button" class="ghost" data-go="demo">Guarda la demo</button></section>`;
   }
-  const keys = readHome();
   return `${topbar()}${hero(ctx)}${banner}
-    <section class="grid">${keys.map((k, i) => card(k, ctx, i)).join("")}</section>
-    <button type="button" class="editpill" data-go="modifica">Modifica</button>
+    <section class="grid">${HOME.map((k, i) => card(k, ctx, i)).join("")}</section>
     <p class="foot">Aggiornato ${esc(updatedText(ctx))} · non è una diagnosi</p>`;
 }
 function updatedText(ctx) {
@@ -958,74 +939,14 @@ function sheetFonti(ctx) {
 }
 function sheetNovita() {
   return sheetFrame("Novità", `<section class="panel"><h3>Immy 3</h3><ul class="bul">
-    <li>Home più semplice: faccina, stato del recupero e 8 schede tutte uguali.</li>
-    <li>Tocca «Andamento» per aprire il Recupero. Tocca «Modifica» per scegliere quali schede vedere e in che ordine (massimo 8, resta su questo telefono).</li>
-    <li>Regolarità del sonno, costanza degli allenamenti, carico riunioni, temperatura, integratori e cose da fare stanno in Lista e nelle schede di dettaglio.</li>
+    <li>Home: faccina, stato del recupero e tutte le schede, uguali, in due colonne. L'ordine lo decidi tu in chat, non dall'app.</li>
+    <li>Tocca «Andamento» per aprire il Recupero. Regolarità del sonno e costanza degli allenamenti stanno dentro Sonno e Allenamenti.</li>
     <li>Umore: un tocco al giorno, solo su questo telefono, con il grafico a 7 e 30 giorni.</li>
     <li>Ogni scheda ha l'andamento a 7 o 30 giorni: tocca o scorri il grafico per leggere un giorno.</li></ul></section>`);
 }
 function sheetMigliora() {
   return sheetFrame("Migliora l'app", `<section class="panel"><p>Cosa vorresti vedere? Scrivilo a Marco in chat: l'app non manda niente da sola.</p>
     <p class="muted small">Idee già in lista: diario dell'umore nei grafici, idratazione, obiettivo passi.</p></section>`);
-}
-
-function sheetModifica() {
-  const on = readHome();
-  const off = HOME_POOL.filter((k) => !on.includes(k));
-  const row = (k, enabled) => {
-    const mod = MODS[k];
-    const full = !enabled && on.length >= HOME_MAX;
-    return `<li class="editrow${enabled ? " on" : ""}" data-key="${esc(k)}">
-      ${enabled ? `<button type="button" class="drag" aria-label="Trascina per riordinare">${ICONS.grip}</button>` : `<span class="drag off"></span>`}
-      ${art(mod.art, "art sm")}
-      <b>${esc(mod.title)}</b>
-      <button type="button" class="tgl${enabled ? " on" : ""}" data-go="homeon:${esc(k)}" aria-pressed="${enabled}" ${full ? "disabled" : ""} aria-label="${enabled ? "Togli da Home" : "Metti in Home"}"></button>
-    </li>`;
-  };
-  const body = `<p class="muted">Fino a ${HOME_MAX} schede in Home, tutte della stessa misura. Le altre restano in Lista. Trascina i puntini per l'ordine.</p>
-    <ul class="editlist on">${on.map((k) => row(k, true)).join("")}</ul>
-    ${off.length ? `<h3 class="sub">In Lista</h3><ul class="editlist">${off.map((k) => row(k, false)).join("")}</ul>` : ""}
-    ${on.length >= HOME_MAX ? `<p class="muted small">Hai già ${HOME_MAX} schede in Home: toglierne una per aggiungerne un'altra.</p>` : ""}
-    <button type="button" class="ghost reset" data-go="homereset">Ripristina le 8 predefinite</button>`;
-  return sheetFrame("Modifica", body);
-}
-
-function attachHomeEdit(root) {
-  const list = root && root.querySelector("ul.editlist.on");
-  if (!list) return;
-  let key = null;
-  list.addEventListener("pointerdown", (e) => {
-    const h = e.target.closest(".drag");
-    if (!h || !list.contains(h) || h.classList.contains("off")) return;
-    const row = h.closest(".editrow");
-    key = row.dataset.key;
-    row.classList.add("dragging");
-    h.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  });
-  list.addEventListener("pointermove", (e) => {
-    if (!key) return;
-    const cur = list.querySelector(`.editrow[data-key="${key}"]`);
-    if (!cur) return;
-    const y = e.clientY;
-    for (const r of [...list.querySelectorAll(".editrow")]) {
-      if (r === cur) continue;
-      const b = r.getBoundingClientRect();
-      const mid = b.top + b.height / 2;
-      const before = [...list.children].indexOf(r) < [...list.children].indexOf(cur);
-      if (y < mid && before) { list.insertBefore(cur, r); break; }
-      if (y > mid && !before) { list.insertBefore(cur, r.nextSibling); break; }
-    }
-  });
-  const up = () => {
-    if (!key) return;
-    const order = [...list.querySelectorAll(".editrow")].map((r) => r.dataset.key);
-    writeHome(order);
-    key = null;
-    render();
-  };
-  list.addEventListener("pointerup", up);
-  list.addEventListener("pointercancel", up);
 }
 
 function sheetFrame(title, body, lista = false) {
@@ -1074,7 +995,6 @@ function sheetFor(route, ctx) {
     case "fonti": return sheetFonti(ctx);
     case "novita": return sheetNovita();
     case "migliora": return sheetMigliora();
-    case "modifica": return sheetModifica();
     default: return "";
   }
 }
@@ -1109,7 +1029,6 @@ function render() {
   }
   const layer = app.querySelector(".layer");
   if (layer) attachSheetDrag(layer, () => { fx.forceMode = ""; go("#/"); });
-  if (route.name === "modifica") attachHomeEdit(app.querySelector(".sbody"));
   if (mode) { countUp(layer, groupIt); drawCharts(layer); }
   else if (f.charts && layer) drawCharts(layer);
   if (f.intro && !sheet) countUp(app.querySelector(".home"), groupIt);
@@ -1141,14 +1060,7 @@ function onClick(event) {
   if (g === "unlock") return openUnlock();
   if (g === "demo") return chooseDemo();
   if (g === "lista" && el.closest(".tabbar")) fx.forceMode = "fade";
-  if (["lista", "cerca", "media", "umore", "novita", "migliora", "fonti", "modifica"].includes(g)) return go("#/" + g);
-  if (g.startsWith("homeon:")) {
-    const k = g.slice(7); const on = readHome();
-    if (on.includes(k)) writeHome(on.filter((x) => x !== k));
-    else if (on.length < HOME_MAX) writeHome(on.concat(k));
-    return render();
-  }
-  if (g === "homereset") { writeHome(HOME_DEFAULT.slice()); return render(); }
+  if (["lista", "cerca", "media", "umore", "novita", "migliora", "fonti"].includes(g)) return go("#/" + g);
 
   if (g.startsWith("x:")) return go("#/x/" + g.slice(2));
   if (g.startsWith("m:")) return go("#/m/" + g.slice(2));
@@ -1297,6 +1209,7 @@ async function checkVersion() {
 }
 
 async function boot() {
+  try { localStorage.removeItem("immy.home.mine"); localStorage.removeItem("immy.home.demo"); } catch { /* ignore */ }
   const saved = Number(localStorage.getItem(RANGE_KEY));
   if ([7, 30].includes(saved)) state.range = saved;
   const params = new URLSearchParams(location.search);

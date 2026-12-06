@@ -314,7 +314,7 @@ dialog::backdrop { background: rgba(15,20,35,.35); }
 .home.intro .hero .rings { animation: heroin .8s var(--spring) backwards; }
 .home.intro .hero-row { animation: rise .55s var(--out) .12s backwards; }
 .home.intro.unlock .hero .rings { animation: heroin 1s var(--spring) backwards; }
-.home.intro .card, .home.intro .locked > * { animation: rise .55s var(--out) backwards; animation-delay: calc(.2s + min(var(--i, 0), 9) * 55ms); }
+.home.intro .card, .home.intro .locked > * { animation: rise .5s var(--out) backwards; animation-delay: calc(.18s + var(--i, 0) * 44ms); }
 .home.intro .locked > *:nth-child(2) { animation-delay: .35s; }
 .home.intro .foot { animation: fadein .6s ease .8s backwards; }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.97); } }
