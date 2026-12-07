@@ -4,7 +4,7 @@
   --card: #fff; --r: 24px;
   --purple: #7a5af8; --red: #f0325a; --orange: #ff8a00; --orange2: #ff6b1a; --green: #22a75a; --violet: #a54de0;
   --dark: #1c1f26; --blue: #0a7cff; --indigo: #5856d6; --teal: #0fa37f; --teal2: #0d9fb3; --blue2: #2f6ff0; --pink: #e0336a;
-  --cyan: #19c3e6; --amber: #f2a900; --rose: #e64980; --sky: #3b82f6;
+  --cyan: #19c3e6; --amber: #f2a900; --rose: #e64980; --sky: #3b82f6; --gold: #e08a00;
   --okc: #22b35e;
   color-scheme: light;
   font-family: -apple-system, "SF Pro Rounded", "SF Pro Text", ui-rounded, system-ui, "Segoe UI", Roboto, sans-serif;
@@ -91,6 +91,7 @@ svg { display: block; }
 .c-amber { --k: #e29a00; --tint: rgba(242,169,0,.22); }
 .c-rose { --k: var(--rose); --tint: rgba(230,73,128,.18); }
 .c-sky { --k: var(--sky); --tint: rgba(59,130,246,.18); }
+.c-gold { --k: var(--gold); --tint: rgba(224,138,0,.18); }
 .c-orange .bar, .c-orange .chart .bar { --k: var(--cyan); }
 
 /* tab bar */
@@ -451,6 +452,32 @@ dialog.closing::backdrop { animation: fadeout .22s ease forwards; }
 .chart.draw .hatch { animation: fadein .5s ease .2s backwards; }
 .ring.gauge.draw .arc { animation-duration: 1.4s; }
 .ring.gauge.draw .gdot { animation: dotin .45s var(--spring) 1.15s backwards; transform-box: fill-box; transform-origin: center; }
+
+/* v3.3 calorie balance */
+.kcap { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink2); }
+.hero-kcal .tval { margin: 0 0 10px; }
+.hero-kcal .tval small { margin-left: 6px; }
+.c-gold .tval .bal { display: inline; }
+.c-gold .tval span { display: inline; }
+.hero-kcal .tval b { font-size: 34px; }
+.burntrk { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #eef0f4; margin: 4px 0 8px; }
+.burntrk .rest { background: #c9c3b6; }
+.burntrk .act { background: var(--gold); }
+.kv .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.kv .dot.rest { background: #c9c3b6; }
+.kv .dot.act { background: var(--gold); }
+.bal.ok { color: var(--okc); }
+.bal.warn { color: #d9480f; }
+.bal.none, .bal.plain { color: var(--ink); }
+.chart .zln { stroke: var(--ink); stroke-opacity: .35; stroke-width: 1.2; }
+.chart .bbar.ok { fill: #22b35e; }
+.chart .bbar.warn { fill: #f08c00; }
+.chart .bbar.plain { fill: #7a838f; }
+.chart .bbar.partial { opacity: .45; }
+.chart.draw .bbar.pos { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .75s var(--out) backwards; animation-delay: calc(.1s + var(--i, 0) * 26ms); }
+.chart.draw .bbar.neg { transform-box: fill-box; transform-origin: 50% 0%; animation: grow .75s var(--out) backwards; animation-delay: calc(.1s + var(--i, 0) * 26ms); }
+.burntrk.draw .rest, .burntrk.draw .act { transform-origin: 0 50%; animation: growx .8s var(--out) backwards; }
+.burntrk.draw .act { animation-delay: .25s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

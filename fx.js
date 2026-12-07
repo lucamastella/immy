@@ -42,7 +42,7 @@ export function drawCharts(root) {
   if (reduced() || !root) return;
   root.querySelectorAll("svg.chart").forEach((svg) => {
     const xs = new Map();
-    svg.querySelectorAll(".bar, .rbar, .s-deep, .s-core, .s-rem, .s-awake").forEach((r) => {
+    svg.querySelectorAll(".bar, .rbar, .bbar, .s-deep, .s-core, .s-rem, .s-awake").forEach((r) => {
       const x = Math.round(Number(r.getAttribute("x")));
       if (!xs.has(x)) xs.set(x, xs.size);
       r.style.setProperty("--i", xs.get(x));
@@ -51,7 +51,7 @@ export function drawCharts(root) {
     svg.classList.add("draw");
   });
   root.querySelectorAll(".ring").forEach((r) => r.classList.add("draw"));
-  root.querySelectorAll(".wk, .reg-bars, .stgs, .sbars").forEach((r) => r.classList.add("draw"));
+  root.querySelectorAll(".wk, .reg-bars, .stgs, .sbars, .burntrk").forEach((r) => r.classList.add("draw"));
 }
 
 export function popEl(app, goValue) {

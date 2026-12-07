@@ -11,6 +11,7 @@ import {
   BANDS, PARTS, SLEEP_GOAL_MIN, STAGES, bandOf, durationLabel, nightOf, sleepAdvice, sleepScore, sleepStressLabel, stageInsight,
   stressDay, stressNight, stressNights, stressOf,
 } from "./sleepx.js";
+import { BULK, balanceAverage, balanceBand, burnedOf, calorieDay, mealsStatus, signedKcal } from "./calories.js";
 import { attachSheetDrag, countUp, drawCharts, popEl, reduced } from "./fx.js";
 import { zipStore } from "./zip.js";
 
@@ -85,6 +86,7 @@ const MODS = {
   passi: { title: "Passi", color: "orange", icon: "steps", art: "sneaker", metric: "steps", chart: "bars", when: "day" },
   allenamenti: { title: "Allenamenti", color: "orange2", icon: "bolt", art: "dumbbell" },
   alimentazione: { title: "Alimentazione", color: "green", icon: "fork", art: "plate" },
+  calorie: { title: "Calorie", color: "gold", icon: "flame", art: "flame" },
   integratori: { title: "Integratori", color: "violet", icon: "pill", art: "pills" },
   peso: { title: "Peso", color: "dark", icon: "scale", art: "scale" },
   agenda: { title: "Agenda", color: "blue", icon: "cal", art: "calendar", wide: true },
@@ -100,13 +102,13 @@ const MODS = {
 };
 // Home card order. Recupero lives in the face and the status pill, not as a card.
 // Regolarità and Costanza stay inside the Sonno and Allenamenti sheets. Luca changes this order in chat.
-const HOME = ["sonno", "cuore", "stress", "alimentazione", "allenamenti", "passi", "agenda", "integratori", "todo", "umore", "peso", "riunioni", "temperatura", "respiro", "ossigeno"];
+const HOME = ["sonno", "cuore", "stress", "alimentazione", "calorie", "allenamenti", "passi", "agenda", "integratori", "todo", "umore", "peso", "riunioni", "temperatura", "respiro", "ossigeno"];
 const MOD_BY_METRIC = Object.fromEntries(Object.entries(MODS).filter(([, m]) => m.metric).map(([k, m]) => [m.metric, k]));
 const MORNING = new Set(["sleep_duration", "sleep_efficiency", "sleep_deep", "sleep_rem", "sleep_light", "sleep_awake", "resting_hr", "hrv_ms", "spo2_pct", "spo2_low_pct", "breathing_rate", "skin_temp_delta", "weight_kg"]);
 const CATS = [
   { id: "recupero", title: "Recupero", color: "teal", art: "leaf", mods: ["recupero"] },
   { id: "agenda", title: "Agenda", color: "blue", art: "calendar", mods: ["agenda"] },
-  { id: "alimentazione", title: "Alimentazione", color: "green", art: "plate", mods: ["alimentazione"] },
+  { id: "alimentazione", title: "Alimentazione", color: "green", art: "plate", mods: ["alimentazione", "calorie"] },
   { id: "integratori", title: "Integratori", color: "violet", art: "pills", mods: ["integratori"] },
   { id: "todo", title: "Cose da fare", color: "indigo", art: "checklist", mods: ["todo"] },
   { id: "umore", title: "Umore", color: "amber", art: "smile", mods: ["umore"] },
@@ -241,6 +243,26 @@ function cardData(key, ctx) {
     const avg = prev.reduce((a, b) => a + b, 0) / prev.length;
     const tone = Math.abs(n - avg) < 1 ? "in" : n > avg ? "upg" : "downb";
     return { big: `<b>${n}</b><small>su 7</small>`, line: avgLine(`media ${dec(avg, 1)} a sett.`, tone) };
+  }
+  if (key === "calorie") {
+    const today = calorieDay(ctx.ds, ctx.today);
+    const yest = calorieDay(ctx.ds, addDays(ctx.today, -1));
+    const c = today.burned ? today : yest;
+    const date = c.date;
+    if (!c.burned) return { big: `<b>—</b>`, line: avgLine("dati in arrivo", "none"), when: "" };
+    const finora = c.partialDay ? " · finora" : "";
+    const st = mealsStatus(c);
+    const band = balanceBand(c.balance);
+    let line, tone;
+    if (c.balance != null) {
+      tone = band.tone === "ok" ? "in" : band.tone === "warn" ? "downb" : "none";
+      line = `${band.label} ${signedKcal(c.balance)}${c.partialMeals || c.partialDay ? " · provvisorio" : ""}`;
+    } else {
+      tone = "none";
+      const yb = yest.balance != null && date === ctx.today ? ` · ieri ${signedKcal(yest.balance)}` : "";
+      line = `${st || "pasti non registrati"}${yb}`;
+    }
+    return { big: `<b>${int(c.burned.total)}</b><small>kcal${c.partialDay ? " finora" : ""}</small>`, line: avgLine(line, tone), when: dayWord(date, ctx) + (c.partialDay ? " · finora" : ""), date };
   }
   if (key === "alimentazione") {
     const g = ctx.g;
@@ -748,6 +770,103 @@ function sheetStress(ctx) {
       <p class="muted small">Fasce: sotto 30 sereno, 30–59 calmo, 60–79 concentrato, 80+ teso. Nel sonno: sotto 30 eccellente, 30–49 buono, 50–69 migliorabile, 70+ alto. L'HRV notturna arriva dal Fitbit (dall'11/11): prima, e nelle notti con poca HRV, conta solo il battito. È una stima, non una diagnosi.</p></section>`;
   return sheetFrame("Stress", body);
 }
+
+function mealBalancePanel(ctx, date) {
+  const c = calorieDay(ctx.ds, date);
+  const st = mealsStatus(c);
+  const band = balanceBand(c.balance);
+  let body;
+  if (c.balance == null) body = `<p class="muted">${esc(st || "pasti non registrati")}.</p>`;
+  else {
+    const extra = c.partialMeals || c.partialDay ? " · provvisorio" : "";
+    body = `<p class="tval"><b class="bal ${band.tone}">${esc(signedKcal(c.balance))}</b> <span>${esc(band.label)}${extra}</span></p>
+      <p class="muted small">Mangiato ${int(c.eaten)} − consumato ${int(c.burned.total)} kcal${c.partialDay ? " (finora)" : ""}. Obiettivo massa: un eccesso di circa ${BULK.lo}–${BULK.hi} kcal.</p>`;
+  }
+  return `<section class="panel c-gold"><div class="ph"><h3>Bilancio del giorno</h3></div>${body}
+    <button type="button" class="explore c-gold inpanel" data-go="x:calorie"><span>Calorie consumate e bilancio</span>${ICONS.chev}</button></section>`;
+}
+function chartBalance(dates, vals, opts = {}) {
+  const known = (opts.scale || vals).filter((v) => v != null);
+  const ext = Math.max(opts.minSpan || 800, ...(known.length ? known.map((v) => Math.abs(v)) : [0]));
+  const t = niceTicks(-ext * 1.08, ext * 1.08, 4);
+  const f = frame(dates, t.hi, t.lo, t.ticks, opts.fmt || ((v) => (v > 0 ? "+" : "") + int(v)));
+  const bw = Math.max(3, Math.min(26, f.sw * 0.62));
+  const y0 = f.y(0);
+  let body = `<line x1="${PL}" x2="${W - PR}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" class="zln"/>`;
+  if (opts.band) body += `<rect x="${PL}" width="${W - PL - PR}" y="${f.y(opts.band[1]).toFixed(1)}" height="${Math.max(0, f.y(opts.band[0]) - f.y(opts.band[1])).toFixed(1)}" class="band"/>`;
+  vals.forEach((v, i) => {
+    if (v == null) return;
+    const yv = f.y(v);
+    const y = Math.min(y0, yv);
+    const h = Math.max(1.6, Math.abs(y0 - yv));
+    const tone = (opts.tone && opts.tone(v, i)) || (v < 0 ? "warn" : "ok");
+    body += `<rect x="${(f.cx(i) - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(5, bw / 2)}" class="bbar ${v < 0 ? "neg" : "pos"} ${tone}${opts.partial && opts.partial(i) ? " partial" : ""}"/>`;
+  });
+  if (opts.avg != null) body += `<line x1="${PL}" x2="${W - PR}" y1="${f.y(opts.avg).toFixed(1)}" y2="${f.y(opts.avg).toFixed(1)}" class="avgln"/>`;
+  return svgWrap(f.grid + body + selMark(f, dates, state.sel) + f.xl, dates, "balchart");
+}
+function sheetCalorie(ctx) {
+  const def = ctx.lastComplete && burnedOf(ctx.map.get(ctx.lastComplete)) ? ctx.lastComplete : ctx.today;
+  const todayBurn = burnedOf(ctx.map.get(ctx.today));
+  const start = todayBurn ? ctx.today : def;
+  ensureSel(start, "calorie");
+  const date = state.sel;
+  const c = calorieDay(ctx.ds, date);
+  const has = (d) => Boolean(burnedOf(ctx.map.get(d)));
+  const strip = dateStrip(ctx, date, start, has);
+  const dates = windowDates(ctx, date);
+  const bals = dates.map((d) => calorieDay(ctx.ds, d).balance);
+  const avg = balanceAverage(ctx.ds, date, state.range === 30 ? 30 : 7);
+  const band = balanceBand(c.balance);
+  const st = mealsStatus(c);
+  const finora = c.partialDay;
+  let top;
+  if (!c.burned) top = `<section class="panel"><p class="muted">Nessun consumo per ${esc(fullDate(date).toLowerCase())}.</p></section>`;
+  else {
+    const b = c.burned;
+    const restPct = b.aligned ? (b.resting / b.total) * 100 : 0;
+    const actPct = b.aligned ? (b.active / b.total) * 100 : 0;
+    const split = b.aligned
+      ? `<div class="burntrk" aria-hidden="true"><i class="rest" style="width:${restPct.toFixed(1)}%"></i><i class="act" style="width:${actPct.toFixed(1)}%"></i></div>
+         <ul class="kv"><li><span><i class="dot rest"></i>Riposo</span><b>${int(b.resting)} kcal</b></li>
+         <li><span><i class="dot act"></i>Attivo</span><b>${int(b.active)} kcal</b></li></ul>`
+      : `<ul class="kv"><li><span>Attivo</span><b>${b.active == null ? "—" : int(b.active) + " kcal"}</b></li></ul>
+         <p class="muted small">Il riposo non è calcolabile in questo giorno: attivo e totale non si sommano (fonti diverse).</p>`;
+    const eat = c.eaten != null
+      ? `<b>${int(c.eaten)}</b><small>kcal</small>${c.partialMeals ? "<small> · parziale</small>" : ""}`
+      : `<b>—</b><small>${esc(st || "pasti non registrati")}</small>`;
+    const bal = c.balance != null
+      ? `<b class="bal ${band.tone}">${esc(signedKcal(c.balance))}</b><small>${esc(band.label)}${c.partialMeals || finora ? " · provvisorio" : ""}</small>`
+      : `<b>—</b><small>${esc(st || "pasti non registrati")}</small>`;
+    top = `<section class="panel hero-kcal">
+        <p class="kcap">Consumate${finora ? " finora" : ""}</p>
+        <p class="tval bigstat"><b>${int(b.total)}</b><small>kcal</small></p>
+        ${split}
+      </section>
+      <section class="panel tri two">
+        <div><span>Mangiate</span>${eat}</div>
+        <div><span>Bilancio</span>${bal}</div>
+      </section>`;
+  }
+  const avgl = avg.avg != null
+    ? `<b class="bal ${avg.band.tone}">${esc(signedKcal(avg.avg))}</b> in media su ${avg.n} ${avg.n === 1 ? "giorno" : "giorni"} con pasti stimati`
+    : "<b>—</b> nessun giorno con pasti stimati in questo periodo";
+  const brk = c.balance != null
+    ? `Mangiato ${int(c.eaten)} − consumato ${int(c.burned.total)}${finora ? " (finora)" : ""}. La fascia è l'eccesso moderato per la massa, ${BULK.lo}–${BULK.hi} kcal.`
+    : (st ? st[0].toUpperCase() + st.slice(1) + "." : "Senza un diario dei pasti non c'è un bilancio.");
+  const chart = chartBalance(dates, bals, {
+    band: [BULK.lo, BULK.hi],
+    scale: dates.map((d) => { const x = calorieDay(ctx.ds, d); return (x.partialMeals || x.partialDay) ? null : x.balance; }),
+    avg: avg.avg,
+    partial: (i) => { const x = calorieDay(ctx.ds, dates[i]); return x.partialMeals || x.partialDay; },
+    tone: (v) => (balanceBand(v) || {}).tone === "warn" ? "warn" : (balanceBand(v) || {}).tone === "ok" ? "ok" : "plain",
+  });
+  const body = `<div class="sleeptop c-gold">${strip}${top}</div>
+    <div class="c-gold">${trendCard("Bilancio", date, avgl, brk, "Consumo: totale calorie da Google Health (Fitbit). Pasti: diario di Max, stime a forbice (si usa il centro).", chart)}</div>
+    <section class="panel"><h3>Come si legge</h3>
+      <p class="muted small">Il consumo è il totale del giorno (riposo più movimento), non una stima. Il bilancio è mangiato meno consumato: un numero positivo è un eccesso, uno negativo un difetto. Per la massa, un eccesso di circa ${BULK.lo}–${BULK.hi} kcal è il lato favorevole; un difetto è in avviso. I giorni senza diario restano vuoti nel grafico; le barre chiare sono giornate parziali (oggi, o pasti incompleti) e non entrano nella media. Non è una diagnosi.</p></section>`;
+  return sheetFrame("Calorie", body);
+}
 function dirText(m) {
   return m.dir === "up" ? "più alto del solito è il lato favorevole." : m.dir === "down" ? "più basso del solito è il lato favorevole." : "solo descrizione.";
 }
@@ -796,7 +915,8 @@ function sheetMeals(ctx) {
     <section class="panel c-green"><div class="ph"><h3>Proteine</h3></div><p class="tval"><b>${m && m.protein_g != null ? int(m.protein_g) + " g" : "—"}</b> su ${int(g.protein_g[0])}–${int(g.protein_g[1])} g</p>
       ${chartBars(dates, pr, { goal: g.protein_g, partial, fmt: (x) => int(x) })}</section>
     <section class="panel"><div class="ph"><h3>Pasti del giorno</h3><span class="muted">${esc(shortDate(date))}</span></div>${mealList(m)}
-    <p class="muted small">Le barre chiare sono giornate con pasti senza stima o ancora aperte: il totale è un minimo. La fascia verde è l'obiettivo massa (${esc(g.note || "")}).</p></section>`;
+    <p class="muted small">Le barre chiare sono giornate con pasti senza stima o ancora aperte: il totale è un minimo. La fascia verde è l'obiettivo massa (${esc(g.note || "")}).</p></section>
+    ${mealBalancePanel(ctx, date)}`;
   return sheetFrame("Alimentazione", body);
 }
 
@@ -965,7 +1085,7 @@ function sheetCat(id, ctx) {
   const rows = [...(cat.mods || []).map((k) => modRow(k, ctx)), ...(cat.metrics || []).filter((mid) => metricById(mid) && hasData(ctx, mid)).map((mid) => metricRow(mid, ctx))].join("");
   return sheetFrame(cat.title, `<ul class="mrows">${rows}</ul>`);
 }
-const MOD_ALIAS = { regolarita: ["orari", "sonno regolare", "bedtime"], costanza: ["serie", "streak", "palestra", "yoga"], riunioni: ["call", "meeting", "calendario"], umore: ["mood", "diario"], temperatura: ["pelle", "temp"], sonno: ["regolarità", "ipnogramma", "fasi"], stress: ["tensione", "rilassato", "relax"] };
+const MOD_ALIAS = { regolarita: ["orari", "sonno regolare", "bedtime"], costanza: ["serie", "streak", "palestra", "yoga"], riunioni: ["call", "meeting", "calendario"], umore: ["mood", "diario"], temperatura: ["pelle", "temp"], sonno: ["regolarità", "ipnogramma", "fasi"], stress: ["tensione", "rilassato", "relax"], calorie: ["bilancio", "consumate", "tdee", "eccesso", "difetto"] };
 function searchResults(q, ctx) {
   const s = q.trim().toLowerCase();
   if (!s) return "";
@@ -1121,6 +1241,8 @@ function sheetNovita() {
   return sheetFrame("Novità", `<section class="panel"><h3>Immy 3.2</h3><ul class="bul">
     <li>Sonno: punteggio della notte, ipnogramma con le fasi, tempo a letto ed efficienza, parametri notturni e stress nel sonno. Cambi notte dalla striscia dei giorni.</li>
     <li>Nuova scheda Stress: stima da battito e HRV a mezz'ore, con fasce, ore rilassate e impegnate e media per parte del giorno.</li></ul></section>
+    <section class="panel"><h3>Immy 3.3</h3><ul class="bul">
+    <li>Calorie: quanto hai consumato (riposo e attivo) e il bilancio rispetto a ciò che hai mangiato, in eccesso o in difetto. Per la massa, un eccesso moderato è il lato favorevole.</li></ul></section>
     <section class="panel"><h3>Immy 3</h3><ul class="bul">
     <li>Home: faccina, stato del recupero e tutte le schede, uguali, in due colonne. L'ordine lo decidi tu in chat, non dall'app.</li>
     <li>Tocca «Andamento» per aprire il Recupero. Regolarità del sonno e costanza degli allenamenti stanno dentro Sonno e Allenamenti.</li>
@@ -1156,6 +1278,7 @@ function sheetFor(route, ctx) {
       const k = route.id;
       if (k === "recupero") return sheetRecovery(ctx);
       if (k === "alimentazione") return sheetMeals(ctx);
+      if (k === "calorie") return sheetCalorie(ctx);
       if (k === "integratori") return sheetSupp(ctx);
       if (k === "agenda") return sheetAgenda(ctx);
       if (k === "todo") return sheetTodo(ctx);
